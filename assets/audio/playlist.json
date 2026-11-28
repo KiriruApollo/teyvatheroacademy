@@ -1,6 +1,20 @@
 
 [
   {
+    "title": "The Day",
+    "src": "assets/audio/The_Day.mp3"
+  },
+  
+  {
+    "title": "Peace Sign",
+    "src": "assets/audio/Peace_Sign.mp3"
+  },
+  
+  {
+    "title": "Make My Story",
+    "src": "assets/audio/Make_My_Story.mp3"
+  },
+  {
     "title": "You Say Run",
     "src": "assets/audio/You_Say_Run.mp3"
   },
