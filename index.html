@@ -446,6 +446,23 @@ a.tile{display:block;color:inherit;text-decoration:none}
 .btn.soon:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
 .soon-tag{background:var(--red);color:#fff;border:2px solid var(--ink);padding:3px 7px;font-size:11px;transform:rotate(-3deg)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page{animation:none}.btn,a.tile{transition:none}}
+
+/* PERSONAJES PLEGABLES */
+.roster-group{margin:0 0 8px}
+.roster-group>summary{list-style:none;cursor:pointer;display:block;transition:transform .12s,box-shadow .12s}
+.roster-group>summary::-webkit-details-marker{display:none}
+.roster-group>summary:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.roster-group>summary:focus-visible{outline:3px dashed var(--yellow);outline-offset:4px}
+.roster-divider::before{content:none}
+.roster-group>summary.roster-divider{margin:0 0 14px;padding:16px 15px 14px}
+.roster-tag{display:inline-block;margin:0 0 10px;padding:3px 9px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);font-size:11px;font-weight:1000;letter-spacing:1px}
+.roster-divider .rd-desc{display:block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:1px}
+.rd-toggle{display:block;margin-top:10px;color:var(--yellow);font-size:12px;font-weight:900;letter-spacing:1.5px}
+.rd-toggle::after{content:"▼ OCULTAR FICHAS"}
+.roster-group:not([open]) .rd-toggle::after{content:"▶ MOSTRAR FICHAS"}
+.roster-group .cards{margin:0 0 10px}
+.roster-empty{grid-column:1/-1;text-align:center;padding:26px 18px;background:#fffdf5;border:3px dashed var(--ink);font-weight:900;letter-spacing:1px}
+@media (prefers-reduced-motion:reduce){.roster-group>summary{transition:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -617,285 +634,360 @@ a.tile{display:block;color:inherit;text-decoration:none}
     </div>
   </div>
 
+  <span class="roster-tag">THA · CHARACTER FILES</span>
+
   <div class="notice">
     Fichas de personajes ocupados y bloqueados.
   </div>
 
-  <div class="cards" style="margin-top:18px">
+  <div class="roster" style="margin-top:18px">
 
-    <!-- =================================
-         PERSONAJES DE LOS USUARIOS
-    ================================== -->
+    <details class="roster-group" open>
+      <summary class="roster-divider">
+        <h3>Clases de Heroísmo</h3>
+        <span class="rd-desc">Expedientes de los alumnos de las clases de Heroísmo.</span>
+        <span class="rd-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="cards">
+        <div class="roster-empty">[ Próximamente ingreso de alumnos. ]</div>
 
-    <div class="roster-divider">
-      <h3>USER CHARACTERS · STUDENT ROSTER</h3>
-      <p>Expedientes de los personajes pertenecientes a los integrantes.</p>
-    </div>
-
-    <article class="character">
-      <div class="portrait" aria-hidden="true">✦</div>
-      <div class="details">
-        <span class="status">DISPONIBLE · EJEMPLO</span>
-        <h3>Nombre aquí</h3>
-        <p><b>Origen:</b> Genshin Impact.</p>
-        <p><b>Nombre de Héroe:</b> Apodo aquí.</p>
-        <p><b>Don:</b> Don aquí.</p>
-        <p><b>Edad:</b> Edad aquí.</p>
-        <p><b>Historia:</b> Historia aquí.</p>
-      </div>
-    </article>
-
-    <article class="character">
-      <div class="portrait" aria-hidden="true">✧</div>
-      <div class="details">
-        <span class="status">DISPONIBLE · EJEMPLO</span>
-        <h3>Nombre aquí</h3>
-        <p><b>Origen:</b> Honkai: Star Rail.</p>
-        <p><b>Nombre de Héroe:</b> Apodo aquí.</p>
-        <p><b>Don:</b> Don aquí.</p>
-        <p><b>Edad:</b> Edad aquí.</p>
-        <p><b>Historia:</b> Historia aquí.</p>
-      </div>
-    </article>
-
-    <article class="character">
-      <div class="portrait" aria-hidden="true">⚡</div>
-      <div class="details">
-        <span class="status">DISPONIBLE · EJEMPLO</span>
-        <h3>Nombre aquí</h3>
-        <p><b>Origen:</b> Zenless Zone Zero.</p>
-        <p><b>Nombre de Héroe:</b> Apodo aquí.</p>
-        <p><b>Don:</b> Don aquí.</p>
-        <p><b>Edad:</b> Edad aquí.</p>
-        <p><b>Historia:</b> Historia aquí.</p>
-      </div>
-    </article>
-
-
-    <!-- =================================
-         PERSONAJES ADMINISTRADOS POR EL STAFF
-    ================================== -->
-
-    <div class="roster-divider">
-      <h3>NPCs · ACADEMY STAFF</h3>
-      <p>Profesores, héroes profesionales y personal de la academia.</p>
-    </div>
-
-    <article class="character">
-      <div class="portrait">
-        <img loading="lazy" decoding="async" src="assets/imagenes/characters/genshin/varka1.webp" alt="Varka">
-      </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>VARKA</h3>
-        <p><b>Origen:</b> Genshin Impact.</p>
-        <p><b>Nombre de Héroe:</b> KNIGHT BOREAS.</p>
-        <p><b>Don: Superpoder.</b> Combate a los enemigos con una gran fuerza, es el Héroe Número 1 de la sociedad actual.</p>
-        <p><b>Edad:</b> 45 años.</p>
-        <p><b>Historia:</b> Durante sus años de preparatoria, Varka fue elegido por su maestra como sucesor de su don. En aquel entonces era un joven despreocupado, de modales cuestionables y sin grandes ambiciones, más allá de un sencillo deseo: conseguir que todos pudieran sonreír y tener un hogar al que regresar en paz. Nacido sin un don, recibió aquel legado como una oportunidad para cumplir su sueño y proteger a quienes lo necesitaran.</p>
-        <p>Con un entrenamiento incansable y una voluntad inquebrantable, Varka logró dominar el poder heredado y superar sus propios límites, hasta convertirse en el hombre más fuerte de la humanidad. Hoy, su nombre es sinónimo de esperanza y tranquilidad, reconocido como el mayor héroe de su generación y el pilar que sostiene la paz de este mundo.</p>
-      </div>
-    </article>
-
-    <article class="character">
-      <div class="portrait">
-        <img loading="lazy" decoding="async" src="assets/imagenes/characters/genshin/dottore1.webp" alt="Zandik">
-      </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>ZANDIK</h3>
-        <p><b>Origen:</b> Genshin Impact.</p>
-        <p><b>Nombre de Héroe:</b> Ill Dottore.</p>
-        <p><b>Don: Segmentación.</b> Zandik puede generar copias de sí mismo que representan distintas etapas de su vida, desde la infancia hasta la vejez. Cada una posee la apariencia, los conocimientos y las capacidades físicas correspondientes a esa edad, además de cierta autonomía para actuar y razonar.</p>
-        <p>Las distintas versiones pueden colaborar entre sí, lo que le permite realizar investigaciones desde perspectivas diferentes y trabajar en varios experimentos al mismo tiempo.</p>
-        <p><b>Edad:</b> 85 años.</p>
-        <p><b>Historia:</b> Fue marcado por el abandono de su familia y el rechazo de la academia en la que esperaba desarrollar sus investigaciones. Su ego lo llevó a convertirse en un investigador brillante, aunque de métodos poco convencionales. Su don, <b>Segmentación</b>, le permite multiplicarse en distintas etapas de su vida, una capacidad que aprovecha para llevar a cabo sus numerosos experimentos.</p>
-        <p>Obtuvo su licencia de héroe principalmente para conseguir autorización legal para utilizar su don en sus investigaciones. Sin embargo, terminó incorporándose a Teyvat Hero Academy como profesor de Soporte, donde descubrió un inesperado interés por transmitir sus conocimientos y observar el desarrollo de sus estudiantes.</p>
-      </div>
-    </article>
+        <!-- ==========================================================
+             FICHAS MODELO DE ALUMNO (ocultas, no se ven en la página).
+             Para agregar un alumno: copiá una ficha, pegala fuera de
+             este comentario y borrá el cartel de "Próximamente".
+             ==========================================================
+        <article class="character">
+              <div class="portrait" aria-hidden="true">✦</div>
+              <div class="details">
+                <span class="status">DISPONIBLE · EJEMPLO</span>
+                <h3>Nombre aquí</h3>
+                <p><b>Origen:</b> Genshin Impact.</p>
+                <p><b>Nombre de Héroe:</b> Apodo aquí.</p>
+                <p><b>Don:</b> Don aquí.</p>
+                <p><b>Edad:</b> Edad aquí.</p>
+                <p><b>Historia:</b> Historia aquí.</p>
+              </div>
+            </article>
 
         <article class="character">
-      <div class="portrait">
-        <img loading="lazy" decoding="async" src="assets/imagenes/characters/genshin/xinyan1.webp" alt="Xinyan">
-      </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>XINYAN</h3>
-        <p><b>Origen:</b> Genshin Impact.</p>
-        <p><b>Nombre de Héroe:</b> Encore Riff. </p>
-        <p><b>Don: Resonancia. </b> Su don le permite generar y manipular vibraciones sonoras a través de la música, utilizando principalmente su guitarra como medio de conducción. Puede concentrar las ondas en potentes descargas capaces de derribar adversarios o liberarlas en forma de campos vibratorios que amortiguan impactos, desvían proyectiles y protegen a quienes se encuentren cerca. Cuanto más intenso es el ritmo, mayor es la fuerza de sus ondas, aunque necesita mantener el control para no afectar también a sus aliados.</p>
-        <p><b>Edad:</b> 23 años.</p>
-        <p><b>Historia:</b> Desde pequeña, Xinyan sintió una enorme pasión por la música rock, un género que no siempre fue bien recibido en su entorno. Lejos de abandonar sus gustos, decidió convertirlos en una forma de expresión y encontró en su don, Resonancia, una manera de llevar su música más allá de los escenarios. Durante sus años como estudiante de Teyvat Hero Academy, destacó por su estilo poco convencional y su capacidad para combinar ataques y defensas mediante ondas sonoras. </p> <p> Tras graduarse, decidió iniciar su carrera como heroína profesional, llevando consigo la misma energía y determinación que la caracterizaron durante su formación. </p>
-      </div>
-    </article>
+              <div class="portrait" aria-hidden="true">✧</div>
+              <div class="details">
+                <span class="status">DISPONIBLE · EJEMPLO</span>
+                <h3>Nombre aquí</h3>
+                <p><b>Origen:</b> Honkai: Star Rail.</p>
+                <p><b>Nombre de Héroe:</b> Apodo aquí.</p>
+                <p><b>Don:</b> Don aquí.</p>
+                <p><b>Edad:</b> Edad aquí.</p>
+                <p><b>Historia:</b> Historia aquí.</p>
+              </div>
+            </article>
 
         <article class="character">
-      <div class="portrait">
-        <img loading="lazy" decoding="async" src="assets/imagenes/characters/genshin/chevreuse1.webp" alt="Chevreuse">
+              <div class="portrait" aria-hidden="true">⚡</div>
+              <div class="details">
+                <span class="status">DISPONIBLE · EJEMPLO</span>
+                <h3>Nombre aquí</h3>
+                <p><b>Origen:</b> Zenless Zone Zero.</p>
+                <p><b>Nombre de Héroe:</b> Apodo aquí.</p>
+                <p><b>Don:</b> Don aquí.</p>
+                <p><b>Edad:</b> Edad aquí.</p>
+                <p><b>Historia:</b> Historia aquí.</p>
+              </div>
+            </article>
+        -->
       </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>CHEVREUSE</h3>
-        <p><b>Origen:</b> Genshin Impact.</p>
-        <p><b>Nombre de Héroe:</b> Snipe. </p>
-        <p><b>Don: Gran puntería. </b> Puede alterar la trayectoria de los proyectiles que dispara con sus armas de fuego, modificando su dirección durante el recorrido para alcanzar objetivos desde ángulos difíciles o superar obstáculos. Esto le permite realizar disparos de gran precisión, interceptar amenazas y neutralizar adversarios sin necesidad de enfrentarlos directamente. </p> <p>Su habilidad depende de su concentración y de su capacidad para calcular las trayectorias. Cuanto más complejo sea el recorrido que intenta modificar, mayor será el esfuerzo que requiere. Además, no puede controlar proyectiles ajenos ni alterar indefinidamente la trayectoria de sus disparos.</p>
-        <p><b>Edad:</b> 26 años.</p>
-        <p><b>Historia:</b> Desde joven, Chevreuse sintió una profunda vocación por la seguridad pública, lo que la llevó a ingresar en la Academia de Seguridad Pública de Fontaine. Durante su formación destacó por su disciplina, determinación y habilidad con las armas de fuego. Su don le permite alterar la trayectoria de los proyectiles que dispara, convirtiéndola en una tiradora excepcionalmente precisa.</p> <p> Tras graduarse, decidió obtener su licencia de heroína con un propósito particular: demostrar que las fuerzas policiales también tenían un lugar indispensable en la sociedad heroica.</p>
-      </div>
-    </article>
+    </details>
+
+    <details class="roster-group" open>
+      <summary class="roster-divider">
+        <h3>Departamento de Apoyo</h3>
+        <span class="rd-desc">Expedientes de los alumnos del Departamento de Apoyo.</span>
+        <span class="rd-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="cards">
+        <div class="roster-empty">[ Próximamente ingreso de alumnos. ]</div>
+
+        <!-- ==========================================================
+             FICHAS MODELO DE ALUMNO (ocultas, no se ven en la página).
+             Para agregar un alumno: copiá una ficha, pegala fuera de
+             este comentario y borrá el cartel de "Próximamente".
+             ==========================================================
+        <article class="character">
+              <div class="portrait" aria-hidden="true">✦</div>
+              <div class="details">
+                <span class="status">DISPONIBLE · EJEMPLO</span>
+                <h3>Nombre aquí</h3>
+                <p><b>Origen:</b> Genshin Impact.</p>
+                <p><b>Nombre de Héroe:</b> Apodo aquí.</p>
+                <p><b>Don:</b> Don aquí.</p>
+                <p><b>Edad:</b> Edad aquí.</p>
+                <p><b>Historia:</b> Historia aquí.</p>
+              </div>
+            </article>
 
         <article class="character">
-      <div class="portrait">
-        <img loading="lazy" decoding="async" src="assets/imagenes/characters/genshin/jeht1.webp" alt="Jeht">
-      </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>JEHT</h3>
-        <p><b>Origen:</b> Genshin Impact.</p>
-        <p><b>Nombre de Héroe:</b> Desert Cipher. </p>
-        <p><b>Don: Proyección Geométrica. </b> Jeht puede generar construcciones temporales de energía sólida a partir de patrones geométricos que visualiza mentalmente. Estas proyecciones pueden adoptar distintas formas y tamaños, permitiéndole crear herramientas, piezas mecánicas, estructuras y dispositivos sencillos. Cuanto más complejo sea el diseño, mayor concentración y energía requiere mantenerlo. Las construcciones no poseen funciones automáticas ni pueden reproducir mecanismos que Jeht no comprenda.</p>
-        <p><b>Edad:</b> 24 años.</p>
-        <p><b>Historia:</b> Jeht ingresó a Teyvat Hero Academy como estudiante del departamento de Soporte, donde destacó por su ingenio y habilidad para desarrollar dispositivos tecnológicos. Durante su formación creó a BenBen, una máquina de asistencia equipada con un avanzado sistema de análisis, capaz de procesar información y evaluar situaciones complejas. Con el tiempo, BenBen comenzó a identificar en Jeht aptitudes para el trabajo heroico, llegando a recomendarle que solicitara un traslado al departamento de Heroísmo. </p> <p>Aunque inicialmente dudó de aquella sugerencia, Jeht decidió poner a prueba sus capacidades y terminó realizando el cambio de departamento. Con esfuerzo y dedicación, consiguió graduarse como heroína profesional, conservando a BenBen como su compañero y asistente durante sus operaciones. Actualmente, ambos trabajan juntos, combinando el ingenio de Jeht con la capacidad analítica de su creación.</p>
-      </div>
-    </article>
-
-    <article class="character">
-      <div class="portrait">
-        <img loading="lazy" decoding="async" src="assets/imagenes/characters/honkaisr/welt_yang.webp" alt="Welt Yang">
-      </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>WELT YANG</h3>
-        <p><b>Origen:</b> Honkai: Star Rail.</p>
-        <p><b>Nombre de Héroe:</b> Eventorizon.</p>
-        <p><b>Don: Singularidad.</b> Welt puede manipular la gravedad dentro de un área determinada, creando campos gravitatorios que le permiten atraer, repeler, inmovilizar o alterar la trayectoria de objetos y personas. Similar a un pequeño agujero negro, capaz de atraer y comprimir todo lo que se encuentre cerca.</p>
-        <p><b>Edad:</b> 51 años.</p>
-        <p><b>Historia:</b> Welt Yang fue un héroe profesional de gran prestigio, reconocido por su sabiduría, serenidad y extraordinario dominio de su don, <b>Singularidad.</b></p>
-        <p>Decidió retirarse de la actividad heroica para dedicar sus esfuerzos a la formación de nuevos talentos. Actualmente forma parte de Teyvat Hero Academy como profesor de Heroísmo, donde transmite a sus estudiantes los conocimientos y la experiencia adquiridos durante sus años como héroe. Aunque ya no se encuentra en la primera línea, su capacidad y criterio siguen siendo los de un profesional excepcional.</p>
-      </div>
-    </article>
+              <div class="portrait" aria-hidden="true">✧</div>
+              <div class="details">
+                <span class="status">DISPONIBLE · EJEMPLO</span>
+                <h3>Nombre aquí</h3>
+                <p><b>Origen:</b> Honkai: Star Rail.</p>
+                <p><b>Nombre de Héroe:</b> Apodo aquí.</p>
+                <p><b>Don:</b> Don aquí.</p>
+                <p><b>Edad:</b> Edad aquí.</p>
+                <p><b>Historia:</b> Historia aquí.</p>
+              </div>
+            </article>
 
         <article class="character">
-      <div class="portrait">
-        <img loading="lazy" decoding="async" src="assets/imagenes/characters/honkaisr/arlan.webp" alt="Arlan">
+              <div class="portrait" aria-hidden="true">⚡</div>
+              <div class="details">
+                <span class="status">DISPONIBLE · EJEMPLO</span>
+                <h3>Nombre aquí</h3>
+                <p><b>Origen:</b> Zenless Zone Zero.</p>
+                <p><b>Nombre de Héroe:</b> Apodo aquí.</p>
+                <p><b>Don:</b> Don aquí.</p>
+                <p><b>Edad:</b> Edad aquí.</p>
+                <p><b>Historia:</b> Historia aquí.</p>
+              </div>
+            </article>
+        -->
       </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>ARLAN</h3>
-        <p><b>Origen:</b> Honkai: Star Rail.</p>
-        <p><b>Nombre de Héroe:</b> Twinpulse. </p>
-        <p><b>Don: Vínculo. </b> Arlan puede establecer un vínculo con Peppy que les permite compartir sentidos, coordinar movimientos y transferirse parte de su resistencia física. Incluso pueden intercambiar posiciones a corta distancia.</p>
-        <p><b>Edad:</b> 24 años. </p>
-        <p><b>Historia:</b> Arlan creció en Ciudad Espacial Herta, una metrópolis reconocida por sus avances tecnológicos y sus instituciones de investigación. Durante su juventud conoció a Peppy, un pequeño perro que terminó convirtiéndose en su compañero inseparable, conectándose a él y descubriendo su poder. Su don, <b>Vínculo,</b> le permite establecer una conexión especial con él, compartiendo sentidos, coordinando movimientos, siendo capaz incluso de cambiar lugares con él. </p> <p> Tras completar su formación y obtener su licencia profesional, Arlan comenzó su carrera como héroe, destacándose por su responsabilidad y su disposición a ponerse en peligro por los demás. </p>
-      </div>
-    </article>
+    </details>
+
+    <details class="roster-group">
+      <summary class="roster-divider">
+        <h3>Profesores</h3>
+        <span class="rd-desc">Plantel docente de la academia.</span>
+        <span class="rd-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="cards">
+        <article class="character">
+              <div class="portrait">
+                <img loading="lazy" decoding="async" src="assets/imagenes/characters/genshin/dottore1.webp" alt="Zandik">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>ZANDIK</h3>
+                <p><b>Origen:</b> Genshin Impact.</p>
+                <p><b>Nombre de Héroe:</b> Ill Dottore.</p>
+                <p><b>Don: Segmentación.</b> Zandik puede generar copias de sí mismo que representan distintas etapas de su vida, desde la infancia hasta la vejez. Cada una posee la apariencia, los conocimientos y las capacidades físicas correspondientes a esa edad, además de cierta autonomía para actuar y razonar.</p>
+                <p>Las distintas versiones pueden colaborar entre sí, lo que le permite realizar investigaciones desde perspectivas diferentes y trabajar en varios experimentos al mismo tiempo.</p>
+                <p><b>Edad:</b> 85 años.</p>
+                <p><b>Historia:</b> Fue marcado por el abandono de su familia y el rechazo de la academia en la que esperaba desarrollar sus investigaciones. Su ego lo llevó a convertirse en un investigador brillante, aunque de métodos poco convencionales. Su don, <b>Segmentación</b>, le permite multiplicarse en distintas etapas de su vida, una capacidad que aprovecha para llevar a cabo sus numerosos experimentos.</p>
+                <p>Obtuvo su licencia de héroe principalmente para conseguir autorización legal para utilizar su don en sus investigaciones. Sin embargo, terminó incorporándose a Teyvat Hero Academy como profesor de Soporte, donde descubrió un inesperado interés por transmitir sus conocimientos y observar el desarrollo de sus estudiantes.</p>
+              </div>
+            </article>
 
         <article class="character">
-      <div class="portrait">
-        <img loading="lazy" decoding="async" src="assets/imagenes/characters/honkaisr/hanya.webp" alt="Hanya">
-      </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>HANYA</h3>
-        <p><b>Origen:</b> Honkai: Star Rail.</p>
-        <p><b>Nombre de Héroe:</b> La Heroína Jueza: Hanya </p>
-        <p><b>Don: Cadenas del Veredicto</b> Puede generar cadenas de energía sólida desde superficies cercanas, especialmente el suelo, y manipularlas a voluntad. Estas cadenas pueden emerger bajo los pies de sus objetivos, envolver sus extremidades o sujetarlos contra estructuras, permitiéndole inmovilizar a varios adversarios y controlar sus movimientos. También puede utilizarlas para bloquear caminos, crear barreras o limitar el espacio de combate. Si no come bien, las cadenas no serán muy precisas. </p>
-        <p><b>Edad: </b> 29 años.</p>
-        <p><b>Historia:</b> Lo que impulsó a Hanya a dar el uso de su don a la comunidad no fue ver a un héroe inspirándola, sino ella misma. Mientras muchos veían las cadenas como una herramienta de combate, ella comenzó a interesarse por su potencial para detener amenazas sin necesidad de recurrir a la violencia. Aquella perspectiva despertó su curiosidad por la justicia y el funcionamiento de las leyes, llevándola a estudiar los procedimientos de captura y las responsabilidades de quienes hacen cumplir la ley. </p> <p> Con los años, Hanya consiguió convertirse en heroína profesional, especializándose en la detención y neutralización de criminales. Su seriedad, disciplina y particular sentido del deber le valieron el reconocimiento como La Heroína Jueza, título que utiliza como única identidad heroica.</p>
-      </div>
-    </article>
+              <div class="portrait">
+                <img loading="lazy" decoding="async" src="assets/imagenes/characters/honkaisr/welt_yang.webp" alt="Welt Yang">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>WELT YANG</h3>
+                <p><b>Origen:</b> Honkai: Star Rail.</p>
+                <p><b>Nombre de Héroe:</b> Eventorizon.</p>
+                <p><b>Don: Singularidad.</b> Welt puede manipular la gravedad dentro de un área determinada, creando campos gravitatorios que le permiten atraer, repeler, inmovilizar o alterar la trayectoria de objetos y personas. Similar a un pequeño agujero negro, capaz de atraer y comprimir todo lo que se encuentre cerca.</p>
+                <p><b>Edad:</b> 51 años.</p>
+                <p><b>Historia:</b> Welt Yang fue un héroe profesional de gran prestigio, reconocido por su sabiduría, serenidad y extraordinario dominio de su don, <b>Singularidad.</b></p>
+                <p>Decidió retirarse de la actividad heroica para dedicar sus esfuerzos a la formación de nuevos talentos. Actualmente forma parte de Teyvat Hero Academy como profesor de Heroísmo, donde transmite a sus estudiantes los conocimientos y la experiencia adquiridos durante sus años como héroe. Aunque ya no se encuentra en la primera línea, su capacidad y criterio siguen siendo los de un profesional excepcional.</p>
+              </div>
+            </article>
 
         <article class="character">
-      <div class="portrait">
-       <img loading="lazy" decoding="async" src="assets/imagenes/characters/honkaisr/yukong.webp" alt="Yukong">
-      </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>YUKONG</h3>
-        <p><b>Origen:</b> Honkai: Star Rail.</p>
-        <p><b>Nombre de Héroe:</b> Sovereign. </p>
-        <p><b>Don: Campo de Dominio. </b> Yukong puede establecer un área de influencia en la que controla la dirección y la intensidad de las fuerzas físicas que actúan sobre los objetos. Podría desviar ataques, frenar proyectiles, alterar movimientos y proteger a varias personas. Su precisión y experiencia serían fundamentales para aprovecharlo.</p>
-        <p><b>Edad:</b> 49 años.</p>
-        <p><b>Historia:</b> Yukong nació y creció en el Luofu, donde desde temprana edad demostró un talento excepcional. Su don, Campo de Dominio, le permite establecer un área de influencia dentro de la cual puede alterar la dirección y la intensidad de las fuerzas físicas, desviando ataques, deteniendo objetos en movimiento y modificando trayectorias. Aunque dominar semejante capacidad exigió años de entrenamiento, su talento natural y su disciplina pronto llamaron la atención de distintas instituciones dedicadas a la formación de héroes. </p> <p> Varias academias manifestaron interés en incorporarla, pero Yukong decidió aceptar la recomendación de Teyvat Hero Academy. Su prestigio internacional y la distancia respecto de su hogar representaban una oportunidad para independizarse y construir una trayectoria propia. Tras completar su formación, se graduó con excelentes resultados y comenzó una extensa carrera como heroína profesional. A sus 49 años, continúa en actividad y forma parte del Top 10 de héroes de Teyvat.</p>
-      </div>
-    </article>
+              <div class="portrait">
+                <img loading="lazy" decoding="async" src="assets/imagenes/characters/zenless/grace.webp" alt="Grace Howard">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>GRACE HOWARD</h3>
+                <p><b>Origen:</b> Zenless Zone Zero.</p>
+                <p><b>Nombre de Héroe:</b> Gearheart.</p>
+                <p><b>Don: Tecnomecánica.</b> Grace puede percibir, comprender y manipular los mecanismos internos de dispositivos y estructuras mecánicas mediante impulsos electromagnéticos que genera con su cuerpo.</p>
+                <p><b>Edad:</b> 39 años.</p>
+                <p><b>Historia:</b> Desde muy joven, Grace Howard demostró una fascinación especial por la maquinaria y los mecanismos. Su curiosidad la llevó a especializarse en ingeniería y desarrollo tecnológico, destacándose por su capacidad para diseñar y mejorar equipamiento. Su don, <b>Tecnomecánica</b>, le permite interactuar con mecanismos y alterar temporalmente su funcionamiento.</p>
+                <p>Gracias a sus conocimientos y talento, consiguió incorporarse al plantel docente de Teyvat Hero Academy como profesora de Soporte. Entusiasta y apasionada por su trabajo, Grace disfruta transmitiendo sus conocimientos, aunque su obsesión por las máquinas puede hacer que pierda la noción del tiempo cuando tiene un proyecto interesante entre manos.</p>
+              </div>
+            </article>
 
-    <article class="character">
-      <div class="portrait">
-        <img loading="lazy" decoding="async" src="assets/imagenes/characters/zenless/grace.webp" alt="Grace Howard">
-      </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>GRACE HOWARD</h3>
-        <p><b>Origen:</b> Zenless Zone Zero.</p>
-        <p><b>Nombre de Héroe:</b> Gearheart.</p>
-        <p><b>Don: Tecnomecánica.</b> Grace puede percibir, comprender y manipular los mecanismos internos de dispositivos y estructuras mecánicas mediante impulsos electromagnéticos que genera con su cuerpo.</p>
-        <p><b>Edad:</b> 39 años.</p>
-        <p><b>Historia:</b> Desde muy joven, Grace Howard demostró una fascinación especial por la maquinaria y los mecanismos. Su curiosidad la llevó a especializarse en ingeniería y desarrollo tecnológico, destacándose por su capacidad para diseñar y mejorar equipamiento. Su don, <b>Tecnomecánica</b>, le permite interactuar con mecanismos y alterar temporalmente su funcionamiento.</p>
-        <p>Gracias a sus conocimientos y talento, consiguió incorporarse al plantel docente de Teyvat Hero Academy como profesora de Soporte. Entusiasta y apasionada por su trabajo, Grace disfruta transmitiendo sus conocimientos, aunque su obsesión por las máquinas puede hacer que pierda la noción del tiempo cuando tiene un proyecto interesante entre manos.</p>
-      </div>
-    </article>
-
-     <article class="character">
-      <div class="portrait"><img loading="lazy" decoding="async" src="assets/imagenes/characters/zenless/hoshimi.webp" alt="Miyabi Hoshimi">
-</div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>MIYABI HOSHIMI</h3>
-        <p><b>Origen:</b> Zenless Zone Zero.</p>
-        <p><b>Nombre de Héroe:</b> Imperatrix. </p>
-        <p><b>Don: Corte Absoluto. </b> Le permite concentrar una fuerza extraordinaria en el filo de cualquier arma que empuñe, aumentando enormemente su capacidad de corte. Mediante un dominio preciso de esta fuerza, puede proyectar tajos a distancia y atravesar materiales extremadamente resistentes. Sin embargo, la potencia de sus ataques depende de su concentración, resistencia física y dominio del arma.</p>
-        <p><b>Edad:</b> 37 años.</p>
-        <p><b>Historia:</b> Hoshimi Miyabi es la heredera de una prestigiosa familia de espadachines, cuya tradición marcó profundamente su formación. Gracias a años de entrenamiento y una disciplina excepcional, consiguió convertirse en una heroína profesional de gran renombre, destacándose por su destreza con la espada y su eficacia en operaciones de alto riesgo. Bajo el nombre de Imperatrix, construyó una reputación propia, honrando el legado de su familia.</p> <p>Tras una larga trayectoria al frente de equipos de intervención, Miyabi aceptó incorporarse a Teyvat Hero Academy como profesora de Heroísmo. Exigente y dedicada, busca transmitir a sus estudiantes la disciplina, la precisión y el sentido de responsabilidad que considera indispensables para convertirse en verdaderos héroes.</p>
-      </div>
-    </article>
-
-    <article class="character">
-      <div class="portrait">
-        <img loading="lazy" decoding="async" src="assets/imagenes/characters/zenless/anton.webp" alt="Anton Ivanov">
-      </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>ANTON IVANOV</h3>
-        <p><b>Origen:</b> Zenless Zone Zero.</p>
-        <p><b>Nombre de Héroe:</b> The Indomitable Steel Hurricane. </p>
-        <p><b>Don: Troque. </b> Puede generar y controlar fuerzas rotacionales, aumentando la velocidad y potencia de giro de cualquier objeto que sostenga. Su taladro de soporte aprovecha esta capacidad para perforar materiales resistentes y ejecutar ataques devastadores.</p>
-        <p><b>Edad:</b> 26 años.</p>
-        <p><b>Historia:</b> Anton nació y creció en New Eridu, donde desarrolló desde joven una gran afinidad por la maquinaria y el trabajo industrial. Durante años se dedicó al sector de la construcción, destacándose por su fuerza, entusiasmo y habilidad con las herramientas. Fue allí donde escuchó por primera vez la historia de Ben Bigger, un trabajador de Belobog Heavy Industries que, durante un accidente laboral, había utilizado su don para salvar a sus compañeros de una muerte segura. La historia lo impresionó profundamente: para Anton, Ben representaba todo lo que debía ser un verdadero héroe, alguien capaz de utilizar su fuerza para proteger a los demás sin esperar nada a cambio. Desde entonces, comenzó a verlo como un modelo a seguir y a considerar seriamente la posibilidad de convertirse en héroe profesional. </p> <p> Inspirado por aquel ejemplo, Anton decidió prepararse para seguir sus pasos. Aunque nunca asistió a una academia especializada, completó diversos cursos de formación y obtuvo su licencia heroica por vías alternativas, compaginando sus estudios con sus responsabilidades laborales. Tiene a su inseparable taladro de fabricación propia, al que llama cariñosamente «Bro». Actualmente, con 26 años, está dando sus primeros pasos en el mundo profesional, decidido a demostrar que cualquiera puede convertirse en un héroe si tiene la determinación suficiente para proteger a los demás. </p>
+        <article class="character">
+              <div class="portrait"><img loading="lazy" decoding="async" src="assets/imagenes/characters/zenless/hoshimi.webp" alt="Miyabi Hoshimi">
         </div>
-    </article>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>MIYABI HOSHIMI</h3>
+                <p><b>Origen:</b> Zenless Zone Zero.</p>
+                <p><b>Nombre de Héroe:</b> Imperatrix. </p>
+                <p><b>Don: Corte Absoluto. </b> Le permite concentrar una fuerza extraordinaria en el filo de cualquier arma que empuñe, aumentando enormemente su capacidad de corte. Mediante un dominio preciso de esta fuerza, puede proyectar tajos a distancia y atravesar materiales extremadamente resistentes. Sin embargo, la potencia de sus ataques depende de su concentración, resistencia física y dominio del arma.</p>
+                <p><b>Edad:</b> 37 años.</p>
+                <p><b>Historia:</b> Hoshimi Miyabi es la heredera de una prestigiosa familia de espadachines, cuya tradición marcó profundamente su formación. Gracias a años de entrenamiento y una disciplina excepcional, consiguió convertirse en una heroína profesional de gran renombre, destacándose por su destreza con la espada y su eficacia en operaciones de alto riesgo. Bajo el nombre de Imperatrix, construyó una reputación propia, honrando el legado de su familia.</p> <p>Tras una larga trayectoria al frente de equipos de intervención, Miyabi aceptó incorporarse a Teyvat Hero Academy como profesora de Heroísmo. Exigente y dedicada, busca transmitir a sus estudiantes la disciplina, la precisión y el sentido de responsabilidad que considera indispensables para convertirse en verdaderos héroes.</p>
+              </div>
+            </article>
+      </div>
+    </details>
+
+    <details class="roster-group">
+      <summary class="roster-divider">
+        <h3>Pro Héroes</h3>
+        <span class="rd-desc">Héroes profesionales vinculados a la academia.</span>
+        <span class="rd-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="cards">
+        <article class="character">
+              <div class="portrait">
+                <img loading="lazy" decoding="async" src="assets/imagenes/characters/genshin/varka1.webp" alt="Varka">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>VARKA</h3>
+                <p><b>Origen:</b> Genshin Impact.</p>
+                <p><b>Nombre de Héroe:</b> KNIGHT BOREAS.</p>
+                <p><b>Don: Superpoder.</b> Combate a los enemigos con una gran fuerza, es el Héroe Número 1 de la sociedad actual.</p>
+                <p><b>Edad:</b> 45 años.</p>
+                <p><b>Historia:</b> Durante sus años de preparatoria, Varka fue elegido por su maestra como sucesor de su don. En aquel entonces era un joven despreocupado, de modales cuestionables y sin grandes ambiciones, más allá de un sencillo deseo: conseguir que todos pudieran sonreír y tener un hogar al que regresar en paz. Nacido sin un don, recibió aquel legado como una oportunidad para cumplir su sueño y proteger a quienes lo necesitaran.</p>
+                <p>Con un entrenamiento incansable y una voluntad inquebrantable, Varka logró dominar el poder heredado y superar sus propios límites, hasta convertirse en el hombre más fuerte de la humanidad. Hoy, su nombre es sinónimo de esperanza y tranquilidad, reconocido como el mayor héroe de su generación y el pilar que sostiene la paz de este mundo.</p>
+              </div>
+            </article>
 
         <article class="character">
-      <div class="portrait">
-        <img loading="lazy" decoding="async" src="assets/imagenes/characters/zenless/pan_yinhu.webp" alt="Pan Yinhu">
-      </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>PAN YINHU</h3>
-        <p><b>Origen:</b> Zenless Zone Zero.</p>
-        <p><b>Nombre de Héroe:</b> Héroe de artes marciales: Pan Po.</p>
-        <p><b>Don: Puño Celestial.</b> Pan puede acumular y concentrar energía en sus manos, envolviéndolas en una manifestación luminosa que incrementa enormemente la potencia de sus golpes. Esta energía puede liberarse mediante puñetazos, patadas y técnicas de artes marciales, generando impactos capaces de atravesar defensas resistentes y producir ondas de choque. Con suficiente concentración, también puede proyectar breves descargas de energía a corta distancia.</p>
-        <p><b>Edad:</b> 30 años.</p>
-        <p><b>Historia:</b> La vida de Pan Yinhu no comenzó con demasiadas alegrías. Durante buena parte de su infancia tuvo que sobrevivir en las calles, buscando entre la basura cualquier sobra que pudiera llevarse a la boca. A pesar de contar con un don capaz de otorgarle una fuerza extraordinaria, se negaba a utilizarlo para conseguir beneficios personales, pues no consideraba justo aprovecharse de sus capacidades para obtener algo que otros no podían conseguir. Su suerte cambió cuando un héroe local lo encontró hurgando entre los desperdicios de su dojo y, en lugar de echarlo, decidió acogerlo bajo su cuidado. Allí encontró un hogar, aprendió artes marciales y comenzó a entrenar su don, Puño Celestial, para convertirlo en una herramienta que pudiera utilizar en beneficio de los demás. </p> <p> Con los años, Pan decidió seguir los pasos de aquel hombre y convertirse en héroe profesional. Aunque su motivación nunca fue alcanzar la gloria ni convertirse en una figura legendaria, consideraba que el heroísmo era una profesión digna, con buenas oportunidades para construir una vida estable. Sin embargo, detrás de esa perspectiva práctica existe un propósito mucho más personal: ayudar a quienes atraviesan situaciones similares a las que él vivió, ofreciendo una mano a quienes no siempre tienen a quién acudir. Actualmente forma parte del Top 10 de Teyvat y, fuera de sus actividades profesionales, disfruta de la cocina, una pasión que nació de su propia necesidad de alimentarse adecuadamente y terminó convirtiéndose en uno de sus mayores placeres.</p>
-      </div>
-    </article>
+              <div class="portrait">
+                <img loading="lazy" decoding="async" src="assets/imagenes/characters/genshin/xinyan1.webp" alt="Xinyan">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>XINYAN</h3>
+                <p><b>Origen:</b> Genshin Impact.</p>
+                <p><b>Nombre de Héroe:</b> Encore Riff. </p>
+                <p><b>Don: Resonancia. </b> Su don le permite generar y manipular vibraciones sonoras a través de la música, utilizando principalmente su guitarra como medio de conducción. Puede concentrar las ondas en potentes descargas capaces de derribar adversarios o liberarlas en forma de campos vibratorios que amortiguan impactos, desvían proyectiles y protegen a quienes se encuentren cerca. Cuanto más intenso es el ritmo, mayor es la fuerza de sus ondas, aunque necesita mantener el control para no afectar también a sus aliados.</p>
+                <p><b>Edad:</b> 23 años.</p>
+                <p><b>Historia:</b> Desde pequeña, Xinyan sintió una enorme pasión por la música rock, un género que no siempre fue bien recibido en su entorno. Lejos de abandonar sus gustos, decidió convertirlos en una forma de expresión y encontró en su don, Resonancia, una manera de llevar su música más allá de los escenarios. Durante sus años como estudiante de Teyvat Hero Academy, destacó por su estilo poco convencional y su capacidad para combinar ataques y defensas mediante ondas sonoras. </p> <p> Tras graduarse, decidió iniciar su carrera como heroína profesional, llevando consigo la misma energía y determinación que la caracterizaron durante su formación. </p>
+              </div>
+            </article>
 
         <article class="character">
-      <div class="portrait">
-         <img loading="lazy" decoding="async" src="assets/imagenes/characters/zenless/ben.webp" alt="Ben Bigger">
+              <div class="portrait">
+                <img loading="lazy" decoding="async" src="assets/imagenes/characters/genshin/chevreuse1.webp" alt="Chevreuse">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>CHEVREUSE</h3>
+                <p><b>Origen:</b> Genshin Impact.</p>
+                <p><b>Nombre de Héroe:</b> Snipe. </p>
+                <p><b>Don: Gran puntería. </b> Puede alterar la trayectoria de los proyectiles que dispara con sus armas de fuego, modificando su dirección durante el recorrido para alcanzar objetivos desde ángulos difíciles o superar obstáculos. Esto le permite realizar disparos de gran precisión, interceptar amenazas y neutralizar adversarios sin necesidad de enfrentarlos directamente. </p> <p>Su habilidad depende de su concentración y de su capacidad para calcular las trayectorias. Cuanto más complejo sea el recorrido que intenta modificar, mayor será el esfuerzo que requiere. Además, no puede controlar proyectiles ajenos ni alterar indefinidamente la trayectoria de sus disparos.</p>
+                <p><b>Edad:</b> 26 años.</p>
+                <p><b>Historia:</b> Desde joven, Chevreuse sintió una profunda vocación por la seguridad pública, lo que la llevó a ingresar en la Academia de Seguridad Pública de Fontaine. Durante su formación destacó por su disciplina, determinación y habilidad con las armas de fuego. Su don le permite alterar la trayectoria de los proyectiles que dispara, convirtiéndola en una tiradora excepcionalmente precisa.</p> <p> Tras graduarse, decidió obtener su licencia de heroína con un propósito particular: demostrar que las fuerzas policiales también tenían un lugar indispensable en la sociedad heroica.</p>
+              </div>
+            </article>
+
+        <article class="character">
+              <div class="portrait">
+                <img loading="lazy" decoding="async" src="assets/imagenes/characters/genshin/jeht1.webp" alt="Jeht">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>JEHT</h3>
+                <p><b>Origen:</b> Genshin Impact.</p>
+                <p><b>Nombre de Héroe:</b> Desert Cipher. </p>
+                <p><b>Don: Proyección Geométrica. </b> Jeht puede generar construcciones temporales de energía sólida a partir de patrones geométricos que visualiza mentalmente. Estas proyecciones pueden adoptar distintas formas y tamaños, permitiéndole crear herramientas, piezas mecánicas, estructuras y dispositivos sencillos. Cuanto más complejo sea el diseño, mayor concentración y energía requiere mantenerlo. Las construcciones no poseen funciones automáticas ni pueden reproducir mecanismos que Jeht no comprenda.</p>
+                <p><b>Edad:</b> 24 años.</p>
+                <p><b>Historia:</b> Jeht ingresó a Teyvat Hero Academy como estudiante del departamento de Soporte, donde destacó por su ingenio y habilidad para desarrollar dispositivos tecnológicos. Durante su formación creó a BenBen, una máquina de asistencia equipada con un avanzado sistema de análisis, capaz de procesar información y evaluar situaciones complejas. Con el tiempo, BenBen comenzó a identificar en Jeht aptitudes para el trabajo heroico, llegando a recomendarle que solicitara un traslado al departamento de Heroísmo. </p> <p>Aunque inicialmente dudó de aquella sugerencia, Jeht decidió poner a prueba sus capacidades y terminó realizando el cambio de departamento. Con esfuerzo y dedicación, consiguió graduarse como heroína profesional, conservando a BenBen como su compañero y asistente durante sus operaciones. Actualmente, ambos trabajan juntos, combinando el ingenio de Jeht con la capacidad analítica de su creación.</p>
+              </div>
+            </article>
+
+        <article class="character">
+              <div class="portrait">
+                <img loading="lazy" decoding="async" src="assets/imagenes/characters/honkaisr/arlan.webp" alt="Arlan">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>ARLAN</h3>
+                <p><b>Origen:</b> Honkai: Star Rail.</p>
+                <p><b>Nombre de Héroe:</b> Twinpulse. </p>
+                <p><b>Don: Vínculo. </b> Arlan puede establecer un vínculo con Peppy que les permite compartir sentidos, coordinar movimientos y transferirse parte de su resistencia física. Incluso pueden intercambiar posiciones a corta distancia.</p>
+                <p><b>Edad:</b> 24 años. </p>
+                <p><b>Historia:</b> Arlan creció en Ciudad Espacial Herta, una metrópolis reconocida por sus avances tecnológicos y sus instituciones de investigación. Durante su juventud conoció a Peppy, un pequeño perro que terminó convirtiéndose en su compañero inseparable, conectándose a él y descubriendo su poder. Su don, <b>Vínculo,</b> le permite establecer una conexión especial con él, compartiendo sentidos, coordinando movimientos, siendo capaz incluso de cambiar lugares con él. </p> <p> Tras completar su formación y obtener su licencia profesional, Arlan comenzó su carrera como héroe, destacándose por su responsabilidad y su disposición a ponerse en peligro por los demás. </p>
+              </div>
+            </article>
+
+        <article class="character">
+              <div class="portrait">
+                <img loading="lazy" decoding="async" src="assets/imagenes/characters/honkaisr/hanya.webp" alt="Hanya">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>HANYA</h3>
+                <p><b>Origen:</b> Honkai: Star Rail.</p>
+                <p><b>Nombre de Héroe:</b> La Heroína Jueza: Hanya </p>
+                <p><b>Don: Cadenas del Veredicto</b> Puede generar cadenas de energía sólida desde superficies cercanas, especialmente el suelo, y manipularlas a voluntad. Estas cadenas pueden emerger bajo los pies de sus objetivos, envolver sus extremidades o sujetarlos contra estructuras, permitiéndole inmovilizar a varios adversarios y controlar sus movimientos. También puede utilizarlas para bloquear caminos, crear barreras o limitar el espacio de combate. Si no come bien, las cadenas no serán muy precisas. </p>
+                <p><b>Edad: </b> 29 años.</p>
+                <p><b>Historia:</b> Lo que impulsó a Hanya a dar el uso de su don a la comunidad no fue ver a un héroe inspirándola, sino ella misma. Mientras muchos veían las cadenas como una herramienta de combate, ella comenzó a interesarse por su potencial para detener amenazas sin necesidad de recurrir a la violencia. Aquella perspectiva despertó su curiosidad por la justicia y el funcionamiento de las leyes, llevándola a estudiar los procedimientos de captura y las responsabilidades de quienes hacen cumplir la ley. </p> <p> Con los años, Hanya consiguió convertirse en heroína profesional, especializándose en la detención y neutralización de criminales. Su seriedad, disciplina y particular sentido del deber le valieron el reconocimiento como La Heroína Jueza, título que utiliza como única identidad heroica.</p>
+              </div>
+            </article>
+
+        <article class="character">
+              <div class="portrait">
+               <img loading="lazy" decoding="async" src="assets/imagenes/characters/honkaisr/yukong.webp" alt="Yukong">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>YUKONG</h3>
+                <p><b>Origen:</b> Honkai: Star Rail.</p>
+                <p><b>Nombre de Héroe:</b> Sovereign. </p>
+                <p><b>Don: Campo de Dominio. </b> Yukong puede establecer un área de influencia en la que controla la dirección y la intensidad de las fuerzas físicas que actúan sobre los objetos. Podría desviar ataques, frenar proyectiles, alterar movimientos y proteger a varias personas. Su precisión y experiencia serían fundamentales para aprovecharlo.</p>
+                <p><b>Edad:</b> 49 años.</p>
+                <p><b>Historia:</b> Yukong nació y creció en el Luofu, donde desde temprana edad demostró un talento excepcional. Su don, Campo de Dominio, le permite establecer un área de influencia dentro de la cual puede alterar la dirección y la intensidad de las fuerzas físicas, desviando ataques, deteniendo objetos en movimiento y modificando trayectorias. Aunque dominar semejante capacidad exigió años de entrenamiento, su talento natural y su disciplina pronto llamaron la atención de distintas instituciones dedicadas a la formación de héroes. </p> <p> Varias academias manifestaron interés en incorporarla, pero Yukong decidió aceptar la recomendación de Teyvat Hero Academy. Su prestigio internacional y la distancia respecto de su hogar representaban una oportunidad para independizarse y construir una trayectoria propia. Tras completar su formación, se graduó con excelentes resultados y comenzó una extensa carrera como heroína profesional. A sus 49 años, continúa en actividad y forma parte del Top 10 de héroes de Teyvat.</p>
+              </div>
+            </article>
+
+        <article class="character">
+              <div class="portrait">
+                <img loading="lazy" decoding="async" src="assets/imagenes/characters/zenless/anton.webp" alt="Anton Ivanov">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>ANTON IVANOV</h3>
+                <p><b>Origen:</b> Zenless Zone Zero.</p>
+                <p><b>Nombre de Héroe:</b> The Indomitable Steel Hurricane. </p>
+                <p><b>Don: Troque. </b> Puede generar y controlar fuerzas rotacionales, aumentando la velocidad y potencia de giro de cualquier objeto que sostenga. Su taladro de soporte aprovecha esta capacidad para perforar materiales resistentes y ejecutar ataques devastadores.</p>
+                <p><b>Edad:</b> 26 años.</p>
+                <p><b>Historia:</b> Anton nació y creció en New Eridu, donde desarrolló desde joven una gran afinidad por la maquinaria y el trabajo industrial. Durante años se dedicó al sector de la construcción, destacándose por su fuerza, entusiasmo y habilidad con las herramientas. Fue allí donde escuchó por primera vez la historia de Ben Bigger, un trabajador de Belobog Heavy Industries que, durante un accidente laboral, había utilizado su don para salvar a sus compañeros de una muerte segura. La historia lo impresionó profundamente: para Anton, Ben representaba todo lo que debía ser un verdadero héroe, alguien capaz de utilizar su fuerza para proteger a los demás sin esperar nada a cambio. Desde entonces, comenzó a verlo como un modelo a seguir y a considerar seriamente la posibilidad de convertirse en héroe profesional. </p> <p> Inspirado por aquel ejemplo, Anton decidió prepararse para seguir sus pasos. Aunque nunca asistió a una academia especializada, completó diversos cursos de formación y obtuvo su licencia heroica por vías alternativas, compaginando sus estudios con sus responsabilidades laborales. Tiene a su inseparable taladro de fabricación propia, al que llama cariñosamente «Bro». Actualmente, con 26 años, está dando sus primeros pasos en el mundo profesional, decidido a demostrar que cualquiera puede convertirse en un héroe si tiene la determinación suficiente para proteger a los demás. </p>
+                </div>
+            </article>
+
+        <article class="character">
+              <div class="portrait">
+                <img loading="lazy" decoding="async" src="assets/imagenes/characters/zenless/pan_yinhu.webp" alt="Pan Yinhu">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>PAN YINHU</h3>
+                <p><b>Origen:</b> Zenless Zone Zero.</p>
+                <p><b>Nombre de Héroe:</b> Héroe de artes marciales: Pan Po.</p>
+                <p><b>Don: Puño Celestial.</b> Pan puede acumular y concentrar energía en sus manos, envolviéndolas en una manifestación luminosa que incrementa enormemente la potencia de sus golpes. Esta energía puede liberarse mediante puñetazos, patadas y técnicas de artes marciales, generando impactos capaces de atravesar defensas resistentes y producir ondas de choque. Con suficiente concentración, también puede proyectar breves descargas de energía a corta distancia.</p>
+                <p><b>Edad:</b> 30 años.</p>
+                <p><b>Historia:</b> La vida de Pan Yinhu no comenzó con demasiadas alegrías. Durante buena parte de su infancia tuvo que sobrevivir en las calles, buscando entre la basura cualquier sobra que pudiera llevarse a la boca. A pesar de contar con un don capaz de otorgarle una fuerza extraordinaria, se negaba a utilizarlo para conseguir beneficios personales, pues no consideraba justo aprovecharse de sus capacidades para obtener algo que otros no podían conseguir. Su suerte cambió cuando un héroe local lo encontró hurgando entre los desperdicios de su dojo y, en lugar de echarlo, decidió acogerlo bajo su cuidado. Allí encontró un hogar, aprendió artes marciales y comenzó a entrenar su don, Puño Celestial, para convertirlo en una herramienta que pudiera utilizar en beneficio de los demás. </p> <p> Con los años, Pan decidió seguir los pasos de aquel hombre y convertirse en héroe profesional. Aunque su motivación nunca fue alcanzar la gloria ni convertirse en una figura legendaria, consideraba que el heroísmo era una profesión digna, con buenas oportunidades para construir una vida estable. Sin embargo, detrás de esa perspectiva práctica existe un propósito mucho más personal: ayudar a quienes atraviesan situaciones similares a las que él vivió, ofreciendo una mano a quienes no siempre tienen a quién acudir. Actualmente forma parte del Top 10 de Teyvat y, fuera de sus actividades profesionales, disfruta de la cocina, una pasión que nació de su propia necesidad de alimentarse adecuadamente y terminó convirtiéndose en uno de sus mayores placeres.</p>
+              </div>
+            </article>
+
+        <article class="character">
+              <div class="portrait">
+                 <img loading="lazy" decoding="async" src="assets/imagenes/characters/zenless/ben.webp" alt="Ben Bigger">
+              </div>
+              <div class="details">
+                <span class="status">BLOQUEADO · NPC</span>
+                <h3>BEN BIGGER</h3>
+                <p><b>Origen:</b> Zenless Zone Zero.</p>
+                <p><b>Nombre de Héroe:</b> Deadlock. </p>
+                <p><b>Don: Punto Ciego. </b> Ben puede identificar y establecer puntos vulnerables en objetos y superficies mediante una división proporcional de sus estructuras. Al golpear el punto determinado, concentra la fuerza de su impacto en esa zona, multiplicando considerablemente el daño producido. Esta habilidad le permite fracturar materiales resistentes, romper defensas y encontrar puntos débiles incluso en estructuras de gran tamaño.</p>
+                <p><b>Edad:</b> 47 años.</p>
+                <p><b>Historia:</b> Ben Bigger siempre fue un hombre tranquilo y responsable, que encontraba satisfacción en su trabajo en Belobog Heavy Industries. Se desempeñó como operador de maquinaria pesada, destacándose por su fuerza y su meticulosidad. Aunque nunca había considerado convertirse en héroe, su vida tomó un rumbo inesperado durante un accidente laboral, cuando una estructura comenzó a derrumbarse sobre varios de sus compañeros. Sin dudarlo, Ben utilizó su don para identificar el punto vulnerable de una pared y destruirla antes de que pudiera aplastarlos. Su intervención consiguió salvar varias vidas y llamó la atención de quienes reconocieron en él las cualidades de un verdadero héroe. </p> <p> Aquel acontecimiento lo llevó a reconsiderar el alcance de sus propias capacidades. Lo que inicialmente había sido un acto instintivo de protección terminó convirtiéndose en el comienzo de una nueva vocación. Con el tiempo, Ben decidió formarse y obtener su licencia profesional, adoptando el nombre de Deadlock. Actualmente forma parte del Top 10 de héroes de Teyvat, aunque conserva la humildad y el sentido de responsabilidad que siempre lo caracterizaron. Para él, ser héroe no consiste en alcanzar la fama, sino en tener la fuerza suficiente para evitar que otros sufran.</p>
+              </div>
+            </article>
       </div>
-      <div class="details">
-        <span class="status">BLOQUEADO · NPC</span>
-        <h3>BEN BIGGER</h3>
-        <p><b>Origen:</b> Zenless Zone Zero.</p>
-        <p><b>Nombre de Héroe:</b> Deadlock. </p>
-        <p><b>Don: Punto Ciego. </b> Ben puede identificar y establecer puntos vulnerables en objetos y superficies mediante una división proporcional de sus estructuras. Al golpear el punto determinado, concentra la fuerza de su impacto en esa zona, multiplicando considerablemente el daño producido. Esta habilidad le permite fracturar materiales resistentes, romper defensas y encontrar puntos débiles incluso en estructuras de gran tamaño.</p>
-        <p><b>Edad:</b> 47 años.</p>
-        <p><b>Historia:</b> Ben Bigger siempre fue un hombre tranquilo y responsable, que encontraba satisfacción en su trabajo en Belobog Heavy Industries. Se desempeñó como operador de maquinaria pesada, destacándose por su fuerza y su meticulosidad. Aunque nunca había considerado convertirse en héroe, su vida tomó un rumbo inesperado durante un accidente laboral, cuando una estructura comenzó a derrumbarse sobre varios de sus compañeros. Sin dudarlo, Ben utilizó su don para identificar el punto vulnerable de una pared y destruirla antes de que pudiera aplastarlos. Su intervención consiguió salvar varias vidas y llamó la atención de quienes reconocieron en él las cualidades de un verdadero héroe. </p> <p> Aquel acontecimiento lo llevó a reconsiderar el alcance de sus propias capacidades. Lo que inicialmente había sido un acto instintivo de protección terminó convirtiéndose en el comienzo de una nueva vocación. Con el tiempo, Ben decidió formarse y obtener su licencia profesional, adoptando el nombre de Deadlock. Actualmente forma parte del Top 10 de héroes de Teyvat, aunque conserva la humildad y el sentido de responsabilidad que siempre lo caracterizaron. Para él, ser héroe no consiste en alcanzar la fama, sino en tener la fuerza suficiente para evitar que otros sufran.</p>
-      </div>
-    </article>
+    </details>
 
   </div>
+
 </section>
 
 
