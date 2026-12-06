@@ -3,6 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/png" href="assets/imagenes/admin-favicon.webp">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b50">
 <link rel="icon" type="image/png" href="assets/imagenes/favicon.png">
@@ -384,29 +385,57 @@ button {
   font-size: 13px;
 }
 
+
 /* PIE */
 
 .footer {
   margin-top: 30px;
-  padding-top: 15px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   color: var(--yellow-dim);
   font-size: 9px;
   letter-spacing: 1px;
+  text-align: center;
 }
 
-.cursor {
+.footer p {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 8px 0;
+}
+
+.footer-links a {
   display: inline-block;
-  width: 8px;
-  height: 14px;
-  margin-left: 4px;
-  vertical-align: middle;
-  background: var(--yellow);
-  animation: blink 1s steps(2, start) infinite;
+  color: var(--yellow);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+
+.footer-links a {
+  display: block;
+  color: var(--yellow);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
 }
 
 @keyframes blink {
@@ -544,10 +573,23 @@ button {
 
   </section>
 
-  <footer class="footer">
-    <span>THA_SYSTEM // SECURE TERMINAL</span>
-    <span>CONNECTION ENCRYPTED · 199X</span>
-  </footer>
+<footer class="footer">
+
+  <p>THA_SYSTEM // END OF TRANSMISSION</p>
+
+  <div class="footer-links">
+    <a href="index.html"> [ RETURN TO ACADEMY ]</a>
+    &nbsp; // &nbsp;
+    <a href="admin-evaluaciones.html"> [ EVALUATION DATABASE ]</a>
+  </div>
+
+  <p>
+    END OF TRANSMISSION<span class="cursor"></span>
+  </p>
+
+  <span>CONNECTION ENCRYPTED · 20XX</span>
+
+</footer>
 
 </main>
 
