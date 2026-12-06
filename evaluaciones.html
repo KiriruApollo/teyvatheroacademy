@@ -272,6 +272,13 @@ h1 {
   transition:.12s;
 }
 
+.header-back-button {
+  padding:9px 11px;
+  font-size:11px;
+  text-decoration:none;
+  white-space:nowrap;
+}
+
 .btn:hover {
   transform:translate(2px,2px);
   box-shadow:2px 2px 0 var(--ink);
@@ -456,6 +463,12 @@ h1 {
     padding-top:8px;
     border-top:1px solid #d8deea;
   }
+ .header-back-button {
+  padding:9px 11px;
+  font-size:11px;
+  text-decoration:none;
+  white-space:nowrap;
+}
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -479,7 +492,9 @@ h1 {
       </span>
     </a>
 
-    <a class="back-link" href="index.html">← VOLVER A HOME</a>
+<a class="btn header-back-button" href="index.html">
+  ← VOLVER A LA ACADEMIA
+</a>
   </div>
 </header>
 
