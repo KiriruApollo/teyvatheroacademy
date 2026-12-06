@@ -7,7 +7,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071b50">
   <title>THA_SYSTEM // Evaluation Control</title>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
@@ -35,7 +34,7 @@
       line-height: 1.6;
     }
 
-    button, input, select { font: inherit; }
+    button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     [hidden] { display: none !important; }
 
@@ -79,7 +78,7 @@
     .status-online { color: var(--green); }
     .status-online::before { content: "● "; }
 
-    /* ENCABEZADO */
+    /* HEADING */
 
     .system-heading { margin: 42px 0 30px; }
 
@@ -102,7 +101,7 @@
       font-size: 12px;
     }
 
-    /* VENTANAS */
+    /* WINDOWS */
 
     .terminal-window {
       border: 1px solid var(--line);
@@ -146,7 +145,7 @@
       letter-spacing: 1px;
     }
 
-    input, select {
+    input, select, textarea {
       display: block;
       width: 100%;
       padding: 12px;
@@ -157,12 +156,12 @@
       outline: none;
     }
 
-    input:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       border-color: var(--yellow);
       box-shadow: 0 0 0 1px var(--yellow);
     }
 
-    input::placeholder {
+    input::placeholder, textarea::placeholder {
       color: #a99742;
       opacity: 0.7;
     }
@@ -172,7 +171,12 @@
       color: var(--yellow);
     }
 
-    /* BOTONES */
+    textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    /* BUTTONS */
 
     .terminal-button {
       display: inline-block;
@@ -236,7 +240,7 @@
       line-height: 1.8;
     }
 
-    /* CUENTA */
+    /* ACCOUNT */
 
     .account-bar {
       display: flex;
@@ -258,7 +262,7 @@
 
     .account-bar .terminal-button { margin-top: 0; }
 
-    /* MENÚ DE MÓDULOS */
+    /* MODULE MENU */
 
     .console-intro {
       color: var(--yellow-dim);
@@ -295,27 +299,16 @@
       margin: 0 0 20px;
     }
 
-    .module-status {
-      display: inline-block;
-      padding: 4px 7px;
-      border: 1px solid var(--yellow-dim);
-      color: var(--yellow-dim);
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
-
     .module .terminal-button { margin-top: 0; }
 
-    /* ACTIVITY DATABASE */
-
-    .activity-manager { margin-top: 0; }
+    /* GENERAL ACTIVITY / ARCHIVE */
 
     .activity-form {
       display: grid;
       gap: 15px;
     }
 
-    .activity-form label {
+    .activity-form > div > label {
       display: block;
       margin: 0 0 6px;
       color: var(--yellow-dim);
@@ -404,7 +397,7 @@
       font-size: 11px;
     }
 
-    /* EVALUATION RECORDS */
+    /* RECORDS */
 
     .records-intro {
       color: var(--yellow-dim);
@@ -418,10 +411,7 @@
       gap: 14px;
     }
 
-    .records-filters label {
-      margin: 0 0 6px;
-    }
-
+    .records-filters label { margin: 0 0 6px; }
     .records-filter-field { min-width: 0; }
 
     .records-filter-actions {
@@ -533,7 +523,124 @@
       text-align: center;
     }
 
-    /* PIE */
+    /* ARCHIVE RICH TEXT EDITOR */
+
+    .archive-editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 9px;
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-bottom: none;
+    }
+
+    .archive-toolbar-button {
+      min-width: 34px;
+      padding: 6px 9px;
+      background: transparent;
+      color: var(--yellow);
+      border: 1px solid var(--yellow-dim);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .archive-toolbar-button:hover {
+      background: var(--yellow);
+      color: var(--bg);
+    }
+
+    .archive-rich-editor {
+      min-height: 190px;
+      padding: 14px;
+      color: var(--yellow);
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      outline: none;
+      overflow-wrap: anywhere;
+    }
+
+    .archive-rich-editor:focus {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 1px var(--yellow);
+    }
+
+    .archive-rich-editor:empty::before {
+      content: attr(data-placeholder);
+      color: var(--yellow-dim);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .archive-rich-editor h2,
+    .archive-rich-editor h3 {
+      color: var(--yellow);
+      margin: 15px 0 8px;
+    }
+
+    .archive-rich-editor p { margin: 8px 0; }
+
+    .archive-rich-editor ul,
+    .archive-rich-editor ol {
+      padding-left: 25px;
+    }
+
+    .archive-rich-editor blockquote {
+      margin: 12px 0;
+      padding: 8px 13px;
+      border-left: 3px solid var(--yellow);
+      color: var(--yellow-dim);
+    }
+
+    .archive-rich-editor hr {
+      border: none;
+      border-top: 1px dashed var(--line);
+      margin: 18px 0;
+    }
+
+    .archive-rich-editor a {
+      color: var(--green);
+      text-decoration: underline;
+    }
+
+    .archive-recipients {
+      margin: 8px 0;
+      color: var(--yellow-dim);
+      font-size: 10px;
+    }
+
+    .archive-document-preview {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px dashed rgba(169, 151, 66, 0.6);
+      color: var(--yellow-dim);
+      font-size: 11px;
+    }
+
+    .archive-document-preview strong {
+      color: var(--yellow);
+    }
+
+    .archive-document-preview .preview-section {
+      margin-top: 10px;
+    }
+
+    .archive-document-preview h2,
+    .archive-document-preview h3 {
+      color: var(--yellow);
+    }
+
+    .archive-document-preview a {
+      color: var(--green);
+    }
+
+    .archive-document-preview img,
+    .archive-rich-editor img {
+      max-width: 100%;
+    }
+
+    /* FOOTER */
 
     .footer {
       margin-top: 35px;
@@ -583,9 +690,7 @@
       .terminal-window { padding: 17px; }
       .records-filters { grid-template-columns: 1fr; }
 
-      .records-pagination {
-        justify-content: center;
-      }
+      .records-pagination { justify-content: center; }
 
       .records-page-info {
         width: 100%;
@@ -596,10 +701,7 @@
 </head>
 
 <body>
-
 <main class="terminal">
-
-  <!-- HEADER -->
 
   <header class="topbar">
     <div class="brand">
@@ -615,8 +717,6 @@
     </div>
   </header>
 
-  <!-- ENCABEZADO -->
-
   <section class="system-heading">
     <div class="eyebrow">[ SECURE DATABASE // FILE 07 ]</div>
     <h1>EVALUATION<br>CONTROL</h1>
@@ -626,7 +726,6 @@
   <!-- LOGIN -->
 
   <section class="terminal-window" id="loginPanel" hidden>
-
     <div class="window-title">
       <span>AUTHENTICATION REQUIRED</span>
       <small>[ ADMIN LOGIN ]</small>
@@ -635,7 +734,6 @@
     <div class="section-label">ADMINISTRATOR ACCESS</div>
 
     <form id="loginForm">
-
       <label for="email">ADMINISTRATOR ID / EMAIL</label>
       <input
         type="email"
@@ -657,7 +755,6 @@
       <button class="terminal-button" id="loginButton" type="submit">
         [ INITIATE LOGIN ]
       </button>
-
     </form>
 
     <div id="loginMessage" class="message" role="status"></div>
@@ -667,10 +764,9 @@
       UNAUTHORIZED ACCESS IS PROHIBITED.<br>
       WAITING FOR AUTHENTICATION<span class="cursor"></span>
     </div>
-
   </section>
 
-  <!-- ACCESO DENEGADO -->
+  <!-- ACCESS DENIED -->
 
   <section id="deniedPanel" class="terminal-window" hidden>
     <div class="window-title">
@@ -689,13 +785,12 @@
     </button>
   </section>
 
-  <!-- CONSOLA ADMINISTRATIVA -->
+  <!-- ADMIN CONSOLE -->
 
   <section id="consolePanel" hidden>
 
     <div class="account-bar">
       <span>SESSION USER: <strong id="accountEmail"></strong></span>
-
       <button id="logoutButton" class="terminal-button danger" type="button">
         [ LOG OUT ]
       </button>
@@ -715,7 +810,7 @@
         SELECT A MODULE TO MANAGE ACADEMY RECORDS.
       </p>
 
-      <!-- MENÚ DE MÓDULOS -->
+      <!-- MODULE MENU -->
 
       <div class="module-grid" id="moduleGrid">
 
@@ -726,12 +821,7 @@
             CREATE, EDIT, ACTIVATE, DEACTIVATE AND ARCHIVE
             ACADEMY ACTIVITIES.
           </p>
-
-          <button
-            class="terminal-button"
-            id="openActivityModule"
-            type="button"
-          >
+          <button class="terminal-button" id="openActivityModule" type="button">
             [ OPEN MODULE ]
           </button>
         </article>
@@ -743,62 +833,55 @@
             CONSULT THE COMPLETE EVALUATION HISTORY
             AND FILTER EXISTING RECORDS.
           </p>
-
-          <button
-            class="terminal-button"
-            id="openRecordsModule"
-            type="button"
-          >
+          <button class="terminal-button" id="openRecordsModule" type="button">
             [ OPEN MODULE ]
           </button>
         </article>
 
         <article class="module">
           <div class="module-number">03 // OFFICIAL RESULTS</div>
-         <h2>OFFICIAL SELECTION</h2>
-         <p>
+          <h2>OFFICIAL SELECTION</h2>
+          <p>
             REVIEW EVALUATION HISTORY AND MANUALLY SELECT
             THE OFFICIAL RESULT FOR EACH CHARACTER.
           </p>
-
-         <button
-          class="terminal-button"
-          id="openOfficialModule"
-          type="button"
-          >
+          <button class="terminal-button" id="openOfficialModule" type="button">
             [ OPEN MODULE ]
-         </button>
-      </article>
+          </button>
+        </article>
+
+        <article class="module">
+          <div class="module-number">04 // ACADEMY ARCHIVE</div>
+          <h2>ACADEMY ARCHIVE</h2>
+          <p>
+            CREATE, EDIT, ORGANIZE AND ARCHIVE
+            ACADEMY DOCUMENTS AND CLASS SCRIPTS.
+          </p>
+          <button class="terminal-button" id="openArchiveModule" type="button">
+            [ OPEN MODULE ]
+          </button>
+        </article>
 
       </div>
 
       <!-- MODULE 01: ACTIVITY DATABASE -->
 
-      <section
-        class="terminal-window activity-manager"
-        id="activityModule"
-        hidden
-      >
+      <section class="terminal-window activity-manager" id="activityModule" hidden>
 
         <div class="window-title">
           <span>01 // ACTIVITY DATABASE</span>
           <small>[ MANAGEMENT INTERFACE ]</small>
         </div>
 
-        <button
-          class="terminal-button secondary"
-          id="backToModules"
-          type="button"
-        >
+        <button class="terminal-button secondary" id="backToModules" type="button">
           [ RETURN TO MODULES ]
         </button>
 
-        <div class="section-label" style="margin-top: 25px;">
+        <div class="section-label" style="margin-top:25px;">
           CREATE / EDIT ACTIVITY
         </div>
 
         <form id="activityForm" class="activity-form">
-
           <input type="hidden" id="activityId">
 
           <div>
@@ -824,107 +907,60 @@
 
           <div>
             <label>AUTHORIZED CLASSES</label>
-
             <div class="class-options">
-              <label>
-                <input type="checkbox" name="activityClass" value="A">
-                CLASS A
-              </label>
-
-              <label>
-                <input type="checkbox" name="activityClass" value="B">
-                CLASS B
-              </label>
-
-              <label>
-                <input type="checkbox" name="activityClass" value="C">
-                CLASS C
-              </label>
-
-              <label>
-                <input type="checkbox" name="activityClass" value="D">
-                CLASS D
-              </label>
+              <label><input type="checkbox" name="activityClass" value="A"> CLASS A</label>
+              <label><input type="checkbox" name="activityClass" value="B"> CLASS B</label>
+              <label><input type="checkbox" name="activityClass" value="C"> CLASS C</label>
+              <label><input type="checkbox" name="activityClass" value="D"> CLASS D</label>
             </div>
           </div>
 
           <div class="activity-actions">
-
-            <button
-              class="terminal-button"
-              id="saveActivityButton"
-              type="submit"
-            >
+            <button class="terminal-button" id="saveActivityButton" type="submit">
               [ SAVE ACTIVITY ]
             </button>
-
-            <button
-              class="terminal-button secondary"
-              id="cancelEditButton"
-              type="button"
-              hidden
-            >
+            <button class="terminal-button secondary" id="cancelEditButton" type="button" hidden>
               [ CANCEL EDIT ]
             </button>
-
           </div>
-
         </form>
 
-        <p
-          id="activityMessage"
-          class="activity-message"
-          role="status"
-        ></p>
+        <p id="activityMessage" class="activity-message" role="status"></p>
 
-        <div class="window-title" style="margin-top: 35px;">
+        <div class="window-title" style="margin-top:35px;">
           <span>REGISTERED ACTIVITIES</span>
           <small id="activityCount">0 RECORDS</small>
         </div>
 
         <div id="activityList">
-          <div class="activity-empty">
-            ACCESSING ACTIVITY DATABASE...
-          </div>
+          <div class="activity-empty">ACCESSING ACTIVITY DATABASE...</div>
         </div>
-
       </section>
 
       <!-- MODULE 02: EVALUATION RECORDS -->
 
-      <section
-        class="terminal-window"
-        id="recordsModule"
-        hidden
-      >
+      <section class="terminal-window" id="recordsModule" hidden>
 
         <div class="window-title">
           <span>02 // EVALUATION RECORDS</span>
           <small>[ READ-ONLY DATABASE ]</small>
         </div>
 
-        <button
-          class="terminal-button secondary"
-          id="backFromRecords"
-          type="button"
-        >
+        <button class="terminal-button secondary" id="backFromRecords" type="button">
           [ RETURN TO MODULES ]
         </button>
 
-        <p class="records-intro" style="margin-top: 25px;">
+        <p class="records-intro" style="margin-top:25px;">
           COMPLETE EVALUATION HISTORY. ALL GENERATED RECORDS ARE PRESERVED,
           INCLUDING REPEATED AND NON-OFFICIAL RESULTS.
         </p>
 
-        <!-- FILTERS -->
-
-        <div class="window-title" style="margin-top: 30px;">
+        <div class="window-title" style="margin-top:30px;">
           <span>DATABASE SEARCH</span>
           <small>[ RECORD FILTERS ]</small>
         </div>
 
         <form id="recordsFilterForm">
-
           <div class="records-filters">
 
             <div class="records-filter-field">
@@ -957,39 +993,20 @@
 
             <div class="records-filter-field">
               <label for="recordsCharacter">CHARACTER</label>
-              <input
-                type="search"
-                id="recordsCharacter"
-                placeholder="SEARCH CHARACTER NAME"
-                maxlength="120"
-              >
+              <input type="search" id="recordsCharacter" placeholder="SEARCH CHARACTER NAME" maxlength="120">
             </div>
 
           </div>
 
           <div class="records-filter-actions">
-            <button class="terminal-button" type="submit">
-              [ SEARCH RECORDS ]
-            </button>
-
-            <button
-              class="terminal-button secondary"
-              id="clearRecordsFilters"
-              type="button"
-            >
+            <button class="terminal-button" type="submit">[ SEARCH RECORDS ]</button>
+            <button class="terminal-button secondary" id="clearRecordsFilters" type="button">
               [ CLEAR FILTERS ]
             </button>
           </div>
-
         </form>
 
-        <p
-          id="recordsMessage"
-          class="records-message"
-          role="status"
-        ></p>
-
-        <!-- RESULTS -->
+        <p id="recordsMessage" class="records-message" role="status"></p>
 
         <div class="records-summary">
           <span>DATABASE RESULTS</span>
@@ -1008,195 +1025,357 @@
                 <th>VERIFICATION CODE</th>
               </tr>
             </thead>
-
             <tbody id="recordsTableBody">
-              <tr>
-                <td colspan="6" class="records-empty">
-                  OPENING DATABASE...
-                </td>
-              </tr>
+              <tr><td colspan="6" class="records-empty">OPENING DATABASE...</td></tr>
             </tbody>
           </table>
         </div>
 
-        <!-- PAGINATION -->
-
         <div class="records-pagination">
-
-          <button
-            class="terminal-button secondary"
-            id="recordsPrevious"
-            type="button"
-            disabled
-          >
+          <button class="terminal-button secondary" id="recordsPrevious" type="button" disabled>
             [ PREVIOUS ]
           </button>
-
-          <div class="records-page-info" id="recordsPageInfo">
-            PAGE 1 OF 1
-          </div>
-
-          <button
-            class="terminal-button secondary"
-            id="recordsNext"
-            type="button"
-            disabled
-          >
+          <div class="records-page-info" id="recordsPageInfo">PAGE 1 OF 1</div>
+          <button class="terminal-button secondary" id="recordsNext" type="button" disabled>
             [ NEXT ]
           </button>
-
         </div>
-
       </section>
 
       <!-- MODULE 03: OFFICIAL SELECTION -->
 
-<section
-  class="terminal-window"
-  id="officialModule"
-  hidden
->
+      <section class="terminal-window" id="officialModule" hidden>
 
-  <div class="window-title">
-    <span>03 // OFFICIAL SELECTION</span>
-    <small>[ RESULT MANAGEMENT ]</small>
-  </div>
+        <div class="window-title">
+          <span>03 // OFFICIAL SELECTION</span>
+          <small>[ RESULT MANAGEMENT ]</small>
+        </div>
 
-  <button
-    class="terminal-button secondary"
-    id="backFromOfficial"
-    type="button"
-  >
-    [ RETURN TO MODULES ]
-  </button>
+        <button class="terminal-button secondary" id="backFromOfficial" type="button">
+          [ RETURN TO MODULES ]
+        </button>
 
-  <p class="records-intro" style="margin-top: 25px;">
-    REVIEW ALL EVALUATION ATTEMPTS AND MANUALLY DESIGNATE
-    THE OFFICIAL RESULT. PREVIOUS SELECTIONS ARE PRESERVED.
-  </p>
+        <p class="records-intro" style="margin-top:25px;">
+          REVIEW ALL EVALUATION ATTEMPTS AND MANUALLY DESIGNATE
+          THE OFFICIAL RESULT. PREVIOUS SELECTIONS ARE PRESERVED.
+        </p>
 
-  <div class="window-title" style="margin-top: 30px;">
-    <span>SELECTION SEARCH</span>
-    <small>[ DATABASE FILTERS ]</small>
-  </div>
+        <div class="window-title" style="margin-top:30px;">
+          <span>SELECTION SEARCH</span>
+          <small>[ DATABASE FILTERS ]</small>
+        </div>
 
-  <form id="officialFilterForm">
+        <form id="officialFilterForm">
+          <div class="records-filters">
 
-    <div class="records-filters">
+            <div class="records-filter-field">
+              <label for="officialYear">ACADEMIC YEAR</label>
+              <select id="officialYear">
+                <option value="">ALL YEARS</option>
+                <option value="1">FIRST YEAR</option>
+                <option value="2">SECOND YEAR</option>
+                <option value="3">THIRD YEAR</option>
+              </select>
+            </div>
 
-      <div class="records-filter-field">
-        <label for="officialYear">ACADEMIC YEAR</label>
-        <select id="officialYear">
-          <option value="">ALL YEARS</option>
-          <option value="1">FIRST YEAR</option>
-          <option value="2">SECOND YEAR</option>
-          <option value="3">THIRD YEAR</option>
-        </select>
-      </div>
+            <div class="records-filter-field">
+              <label for="officialClass">CLASS</label>
+              <select id="officialClass">
+                <option value="">ALL CLASSES</option>
+                <option value="A">CLASS A</option>
+                <option value="B">CLASS B</option>
+                <option value="C">CLASS C</option>
+                <option value="D">CLASS D</option>
+              </select>
+            </div>
 
-      <div class="records-filter-field">
-        <label for="officialClass">CLASS</label>
-        <select id="officialClass">
-          <option value="">ALL CLASSES</option>
-          <option value="A">CLASS A</option>
-          <option value="B">CLASS B</option>
-          <option value="C">CLASS C</option>
-          <option value="D">CLASS D</option>
-        </select>
-      </div>
+            <div class="records-filter-field">
+              <label for="officialActivity">ACTIVITY</label>
+              <select id="officialActivity" required>
+                <option value="">SELECT ACTIVITY</option>
+              </select>
+            </div>
 
-      <div class="records-filter-field">
-        <label for="officialActivity">ACTIVITY</label>
-        <select id="officialActivity" required>
-          <option value="">SELECT ACTIVITY</option>
-        </select>
-      </div>
+            <div class="records-filter-field">
+              <label for="officialCharacter">CHARACTER</label>
+              <input type="search" id="officialCharacter" placeholder="SEARCH CHARACTER NAME" maxlength="120">
+            </div>
 
-      <div class="records-filter-field">
-        <label for="officialCharacter">CHARACTER</label>
-        <input
-          type="search"
-          id="officialCharacter"
-          placeholder="SEARCH CHARACTER NAME"
-          maxlength="120"
-        >
-      </div>
+          </div>
 
-    </div>
+          <div class="records-filter-actions">
+            <button class="terminal-button" type="submit">[ SEARCH EVALUATIONS ]</button>
+            <button class="terminal-button secondary" id="clearOfficialFilters" type="button">
+              [ CLEAR FILTERS ]
+            </button>
+          </div>
+        </form>
 
-    <div class="records-filter-actions">
+        <p id="officialMessage" class="records-message" role="status"></p>
 
-      <button class="terminal-button" type="submit">
-        [ SEARCH EVALUATIONS ]
-      </button>
+        <div class="records-summary">
+          <span>EVALUATION HISTORY</span>
+          <span>TOTAL: <strong id="officialCount">0</strong></span>
+        </div>
 
-      <button
-        class="terminal-button secondary"
-        id="clearOfficialFilters"
-        type="button"
-      >
-        [ CLEAR FILTERS ]
-      </button>
+        <div class="records-table-wrap">
+          <table class="records-table">
+            <thead>
+              <tr>
+                <th>CHARACTER</th>
+                <th>YEAR / CLASS</th>
+                <th>RESULT</th>
+                <th>DATE</th>
+                <th>VERIFICATION CODE</th>
+                <th>SELECTION</th>
+              </tr>
+            </thead>
+            <tbody id="officialTableBody">
+              <tr><td colspan="6" class="records-empty">SELECT AN ACTIVITY TO BEGIN.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    </div>
+      <!-- MODULE 04: ACADEMY ARCHIVE -->
 
-  </form>
+      <section class="terminal-window" id="archiveModule" hidden>
 
-  <p
-    id="officialMessage"
-    class="records-message"
-    role="status"
-  ></p>
+        <div class="window-title">
+          <span>04 // ACADEMY ARCHIVE</span>
+          <small>[ DOCUMENT MANAGEMENT ]</small>
+        </div>
 
-  <div class="records-summary">
-    <span>EVALUATION HISTORY</span>
-    <span>TOTAL: <strong id="officialCount">0</strong></span>
-  </div>
+        <button class="terminal-button secondary" id="backFromArchive" type="button">
+          [ RETURN TO MODULES ]
+        </button>
 
-  <div class="records-table-wrap">
+        <p class="records-intro" style="margin-top:25px;">
+          INTERNAL ACADEMY DOCUMENTATION. CREATE, ORGANIZE,
+          EDIT AND PRESERVE ACADEMY RECORDS.
+        </p>
 
-    <table class="records-table">
-      <thead>
-        <tr>
-          <th>CHARACTER</th>
-          <th>YEAR / CLASS</th>
-          <th>RESULT</th>
-          <th>DATE</th>
-          <th>VERIFICATION CODE</th>
-          <th>SELECTION</th>
-        </tr>
-      </thead>
+        <!-- ARCHIVE FILTERS -->
 
-      <tbody id="officialTableBody">
-        <tr>
-          <td colspan="6" class="records-empty">
-            SELECT AN ACTIVITY TO BEGIN.
-          </td>
-        </tr>
-      </tbody>
-    </table>
+        <div class="window-title" style="margin-top:30px;">
+          <span>ARCHIVE SEARCH</span>
+          <small>[ DATABASE FILTERS ]</small>
+        </div>
 
-  </div>
+        <div class="records-filters">
 
-</section>
+          <div class="records-filter-field">
+            <label for="archiveCategoryFilter">CATEGORY</label>
+            <select id="archiveCategoryFilter">
+              <option value="">ALL CATEGORIES</option>
+              <option value="clase">CLASSES</option>
+              <option value="evento">EVENTS</option>
+              <option value="actividad">ACTIVITIES</option>
+              <option value="nota">NOTES</option>
+            </select>
+          </div>
+
+          <div class="records-filter-field">
+            <label for="archiveStatusFilter">DOCUMENT STATUS</label>
+            <select id="archiveStatusFilter">
+              <option value="false">ACTIVE DOCUMENTS</option>
+              <option value="true">ARCHIVED DOCUMENTS</option>
+              <option value="all">ALL DOCUMENTS</option>
+            </select>
+          </div>
+
+          <div class="records-filter-field">
+            <label for="archiveYearFilter">ACADEMIC YEAR</label>
+            <select id="archiveYearFilter">
+              <option value="">ALL YEARS</option>
+              <option value="1">FIRST YEAR</option>
+              <option value="2">SECOND YEAR</option>
+              <option value="3">THIRD YEAR</option>
+            </select>
+          </div>
+
+          <div class="records-filter-field">
+            <label for="archiveClassFilter">CLASS</label>
+            <select id="archiveClassFilter">
+              <option value="">ALL CLASSES</option>
+              <option value="A">CLASS A</option>
+              <option value="B">CLASS B</option>
+              <option value="C">CLASS C</option>
+              <option value="D">CLASS D</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="records-filter-actions">
+          <button class="terminal-button" id="searchArchiveButton" type="button">
+            [ SEARCH DOCUMENTS ]
+          </button>
+          <button class="terminal-button secondary" id="newArchiveDocument" type="button">
+            [ + NEW DOCUMENT ]
+          </button>
+        </div>
+
+        <p id="archiveMessage" class="records-message" role="status"></p>
+
+        <!-- DOCUMENT LIST -->
+
+        <div class="records-summary">
+          <span>ACADEMY DOCUMENTS</span>
+          <span>TOTAL: <strong id="archiveCount">0</strong></span>
+        </div>
+
+        <div id="archiveList">
+          <div class="activity-empty">ACCESSING ACADEMY ARCHIVE...</div>
+        </div>
+
+        <!-- DOCUMENT EDITOR -->
+
+        <div id="archiveEditor" hidden>
+
+          <div class="window-title" style="margin-top:35px;">
+            <span id="archiveEditorTitle">NEW DOCUMENT</span>
+            <small>[ DOCUMENT EDITOR ]</small>
+          </div>
+
+          <form id="archiveForm" class="activity-form">
+            <input type="hidden" id="archiveDocumentId">
+
+            <div>
+              <label for="archiveTitle">DOCUMENT TITLE</label>
+              <input
+                type="text"
+                id="archiveTitle"
+                maxlength="160"
+                placeholder="ENTER DOCUMENT TITLE"
+                required
+              >
+            </div>
+
+            <div>
+              <label for="archiveCategory">DOCUMENT CATEGORY</label>
+              <select id="archiveCategory" required>
+                <option value="">SELECT CATEGORY</option>
+                <option value="clase">CLASS</option>
+                <option value="evento">EVENT</option>
+                <option value="actividad">ACTIVITY</option>
+                <option value="nota">ADMINISTRATIVE NOTE</option>
+              </select>
+            </div>
+
+            <div>
+              <label>ACADEMIC YEARS</label>
+              <div class="class-options">
+                <label><input type="checkbox" name="archiveYear" value="1"> FIRST YEAR</label>
+                <label><input type="checkbox" name="archiveYear" value="2"> SECOND YEAR</label>
+                <label><input type="checkbox" name="archiveYear" value="3"> THIRD YEAR</label>
+              </div>
+            </div>
+
+            <div>
+              <label>AUTHORIZED CLASSES</label>
+              <div class="class-options">
+                <label><input type="checkbox" name="archiveClass" value="A"> CLASS A</label>
+                <label><input type="checkbox" name="archiveClass" value="B"> CLASS B</label>
+                <label><input type="checkbox" name="archiveClass" value="C"> CLASS C</label>
+                <label><input type="checkbox" name="archiveClass" value="D"> CLASS D</label>
+              </div>
+              <p class="activity-meta">
+                LEAVE YEARS AND CLASSES EMPTY FOR THE ENTIRE ACADEMY.
+              </p>
+            </div>
+
+            <div>
+              <label for="archiveObjective">OBJECTIVE</label>
+              <textarea id="archiveObjective" rows="3" placeholder="DOCUMENT OBJECTIVE..."></textarea>
+            </div>
+
+            <div>
+              <label>DEVELOPMENT</label>
+
+              <div class="archive-editor-toolbar" data-toolbar="archiveDevelopmentEditor">
+                <button class="archive-toolbar-button" type="button" data-command="bold" title="Bold"><b>B</b></button>
+                <button class="archive-toolbar-button" type="button" data-command="italic" title="Italic"><i>I</i></button>
+                <button class="archive-toolbar-button" type="button" data-command="underline" title="Underline"><u>U</u></button>
+                <button class="archive-toolbar-button" type="button" data-command="formatBlock" data-value="H2" title="Heading">H2</button>
+                <button class="archive-toolbar-button" type="button" data-command="formatBlock" data-value="H3" title="Subheading">H3</button>
+                <button class="archive-toolbar-button" type="button" data-command="formatBlock" data-value="P" title="Paragraph">P</button>
+                <button class="archive-toolbar-button" type="button" data-command="insertUnorderedList" title="Bullet list">• LIST</button>
+                <button class="archive-toolbar-button" type="button" data-command="insertOrderedList" title="Numbered list">1. LIST</button>
+                <button class="archive-toolbar-button" type="button" data-command="formatBlock" data-value="BLOCKQUOTE" title="Quote">QUOTE</button>
+                <button class="archive-toolbar-button" type="button" data-command="insertHorizontalRule" title="Separator">— LINE</button>
+                <button class="archive-toolbar-button" type="button" data-command="removeFormat" title="Clear formatting">CLEAR</button>
+              </div>
+
+              <div
+                id="archiveDevelopmentEditor"
+                class="archive-rich-editor"
+                contenteditable="true"
+                data-placeholder="WRITE THE DOCUMENT DEVELOPMENT HERE..."
+              ></div>
+            </div>
+
+            <div>
+              <label>RESOLUTION</label>
+
+              <div class="archive-editor-toolbar" data-toolbar="archiveResolutionEditor">
+                <button class="archive-toolbar-button" type="button" data-command="bold" title="Bold"><b>B</b></button>
+                <button class="archive-toolbar-button" type="button" data-command="italic" title="Italic"><i>I</i></button>
+                <button class="archive-toolbar-button" type="button" data-command="underline" title="Underline"><u>U</u></button>
+                <button class="archive-toolbar-button" type="button" data-command="formatBlock" data-value="H2" title="Heading">H2</button>
+                <button class="archive-toolbar-button" type="button" data-command="formatBlock" data-value="H3" title="Subheading">H3</button>
+                <button class="archive-toolbar-button" type="button" data-command="formatBlock" data-value="P" title="Paragraph">P</button>
+                <button class="archive-toolbar-button" type="button" data-command="insertUnorderedList" title="Bullet list">• LIST</button>
+                <button class="archive-toolbar-button" type="button" data-command="insertOrderedList" title="Numbered list">1. LIST</button>
+                <button class="archive-toolbar-button" type="button" data-command="formatBlock" data-value="BLOCKQUOTE" title="Quote">QUOTE</button>
+                <button class="archive-toolbar-button" type="button" data-command="insertHorizontalRule" title="Separator">— LINE</button>
+                <button class="archive-toolbar-button" type="button" data-command="removeFormat" title="Clear formatting">CLEAR</button>
+              </div>
+
+              <div
+                id="archiveResolutionEditor"
+                class="archive-rich-editor"
+                contenteditable="true"
+                data-placeholder="WRITE THE RESOLUTION HERE..."
+              ></div>
+            </div>
+
+            <div>
+              <label for="archiveObservations">ADMINISTRATIVE OBSERVATIONS</label>
+              <textarea
+                id="archiveObservations"
+                rows="3"
+                placeholder="PRIVATE ADMINISTRATIVE NOTES..."
+              ></textarea>
+            </div>
+
+            <div class="activity-actions">
+              <button class="terminal-button" id="saveArchiveDocument" type="submit">
+                [ SAVE DOCUMENT ]
+              </button>
+              <button class="terminal-button secondary" id="cancelArchiveEditor" type="button">
+                [ CANCEL ]
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </section>
 
     </section>
-
   </section>
 
   <!-- FOOTER -->
 
   <footer class="footer">
     <p>THA_SYSTEM // INTERNAL ADMINISTRATIVE DATABASE</p>
-
     <p>
       <a href="evaluaciones.html">[ RETURN TO EVALUATIONS ]</a>
       &nbsp; // &nbsp;
       <a href="index.html">[ RETURN TO ACADEMY ]</a>
-            &nbsp; // &nbsp;
+      &nbsp; // &nbsp;
       <a href="buzon.html">[ RETURN TO BUZON ]</a>
     </p>
-
     <p>END OF TRANSMISSION<span class="cursor"></span></p>
   </footer>
 
@@ -1208,12 +1387,9 @@
   // ==========================================
 
   const SUPABASE_URL = 'https://uvxxqmsvyupiitbngitk.supabase.co';
-
   const SUPABASE_KEY = 'sb_publishable_SslTd9BJzN3-My80_BvISA_fjeTxtxq';
-
   const ADMIN_UUID = 'b4ebc95e-1495-41a7-b638-af732774baeb';
 
-  // Persistent session, same default behavior as buzón.html.
   const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
@@ -1232,12 +1408,11 @@
   const loginMessage = document.getElementById('loginMessage');
 
   const accountEmail = document.getElementById('accountEmail');
-
   const logoutButton = document.getElementById('logoutButton');
   const deniedLogout = document.getElementById('deniedLogout');
 
   // ==========================================
-  // ACTIVITY MODULE ELEMENTS
+  // MODULE 01: ACTIVITY ELEMENTS
   // ==========================================
 
   const moduleGrid = document.getElementById('moduleGrid');
@@ -1261,7 +1436,7 @@
   let activities = [];
 
   // ==========================================
-  // EVALUATION RECORDS ELEMENTS
+  // MODULE 02: RECORDS ELEMENTS
   // ==========================================
 
   const recordsModule = document.getElementById('recordsModule');
@@ -1289,8 +1464,8 @@
   let recordsTotal = 0;
   let recordsActivitiesLoaded = false;
 
-    // ==========================================
-  // OFFICIAL SELECTION ELEMENTS
+  // ==========================================
+  // MODULE 03: OFFICIAL ELEMENTS
   // ==========================================
 
   const officialModule = document.getElementById('officialModule');
@@ -1309,6 +1484,45 @@
   const officialTableBody = document.getElementById('officialTableBody');
 
   let officialActivitiesLoaded = false;
+  let officialEvaluations = [];
+  let officialSelections = [];
+
+  // ==========================================
+  // MODULE 04: ARCHIVE ELEMENTS
+  // ==========================================
+
+  const archiveModule = document.getElementById('archiveModule');
+  const openArchiveModule = document.getElementById('openArchiveModule');
+  const backFromArchive = document.getElementById('backFromArchive');
+
+  const archiveCategoryFilter = document.getElementById('archiveCategoryFilter');
+  const archiveStatusFilter = document.getElementById('archiveStatusFilter');
+  const archiveYearFilter = document.getElementById('archiveYearFilter');
+  const archiveClassFilter = document.getElementById('archiveClassFilter');
+
+  const searchArchiveButton = document.getElementById('searchArchiveButton');
+  const newArchiveDocument = document.getElementById('newArchiveDocument');
+
+  const archiveMessage = document.getElementById('archiveMessage');
+  const archiveCount = document.getElementById('archiveCount');
+  const archiveList = document.getElementById('archiveList');
+
+  const archiveEditor = document.getElementById('archiveEditor');
+  const archiveEditorTitle = document.getElementById('archiveEditorTitle');
+  const archiveForm = document.getElementById('archiveForm');
+  const archiveDocumentId = document.getElementById('archiveDocumentId');
+
+  const archiveTitle = document.getElementById('archiveTitle');
+  const archiveCategory = document.getElementById('archiveCategory');
+  const archiveObjective = document.getElementById('archiveObjective');
+  const archiveDevelopmentEditor = document.getElementById('archiveDevelopmentEditor');
+  const archiveResolutionEditor = document.getElementById('archiveResolutionEditor');
+  const archiveObservations = document.getElementById('archiveObservations');
+
+  const saveArchiveDocument = document.getElementById('saveArchiveDocument');
+  const cancelArchiveEditor = document.getElementById('cancelArchiveEditor');
+
+  let archiveDocuments = [];
 
   // ==========================================
   // GENERAL INTERFACE
@@ -1333,17 +1547,28 @@
     loginPanel.hidden = true;
     deniedPanel.hidden = true;
     consolePanel.hidden = false;
-    officialModule.hidden = true;
-
-    accountEmail.textContent = user.email || 'ADMINISTRATOR';
 
     moduleGrid.hidden = false;
+
     activityModule.hidden = true;
     recordsModule.hidden = true;
+    officialModule.hidden = true;
+    archiveModule.hidden = true;
+
+    accountEmail.textContent = user.email || 'ADMINISTRATOR';
   }
 
   function isAuthorized(user) {
     return Boolean(user && user.id === ADMIN_UUID);
+  }
+
+  function showModule(module) {
+    moduleGrid.hidden = true;
+
+    activityModule.hidden = module !== 'activity';
+    recordsModule.hidden = module !== 'records';
+    officialModule.hidden = module !== 'official';
+    archiveModule.hidden = module !== 'archive';
   }
 
   // ==========================================
@@ -1379,10 +1604,7 @@
 
     } catch (error) {
       console.error(error);
-
-      loginMessage.textContent =
-        'AUTHENTICATION FAILED. CHECK YOUR CREDENTIALS.';
-
+      loginMessage.textContent = 'AUTHENTICATION FAILED. CHECK YOUR CREDENTIALS.';
       loginMessage.style.color = 'var(--red)';
 
     } finally {
@@ -1434,6 +1656,7 @@
 
     loginForm.reset();
     resetActivityForm();
+    resetArchiveEditor();
 
     activities = [];
     activityList.replaceChildren();
@@ -1446,6 +1669,17 @@
     recordsCount.textContent = '0';
     updateRecordsPagination();
 
+    officialActivitiesLoaded = false;
+    officialEvaluations = [];
+    officialSelections = [];
+    officialTableBody.replaceChildren();
+    officialCount.textContent = '0';
+
+    archiveDocuments = [];
+    archiveList.replaceChildren();
+    archiveCount.textContent = '0';
+    showArchiveMessage('');
+
     showLogin('SESSION TERMINATED.');
     loginMessage.style.color = 'var(--green)';
   }
@@ -1453,17 +1687,12 @@
   logoutButton.addEventListener('click', logout);
   deniedLogout.addEventListener('click', logout);
 
- 
   // ==========================================
   // MODULE NAVIGATION
   // ==========================================
 
   openActivityModule.addEventListener('click', () => {
-    moduleGrid.hidden = true;
-    activityModule.hidden = false;
-    recordsModule.hidden = true;
-    officialModule.hidden = true;
-
+    showModule('activity');
     resetActivityForm();
     loadActivities();
   });
@@ -1474,11 +1703,7 @@
   });
 
   openRecordsModule.addEventListener('click', async () => {
-    moduleGrid.hidden = true;
-    activityModule.hidden = true;
-    recordsModule.hidden = false;
-    officialModule.hidden = true;
-
+    showModule('records');
     await loadRecordsActivities();
     await loadEvaluationRecords(0);
   });
@@ -1489,11 +1714,7 @@
   });
 
   openOfficialModule.addEventListener('click', async () => {
-    moduleGrid.hidden = true;
-    activityModule.hidden = true;
-    recordsModule.hidden = true;
-    officialModule.hidden = false;
-
+    showModule('official');
     await loadOfficialActivities();
   });
 
@@ -1502,18 +1723,25 @@
     moduleGrid.hidden = false;
   });
 
+  openArchiveModule.addEventListener('click', async () => {
+    showModule('archive');
+    await loadArchiveDocuments();
+  });
+
+  backFromArchive.addEventListener('click', () => {
+    archiveModule.hidden = true;
+    archiveEditor.hidden = true;
+    moduleGrid.hidden = false;
+  });
+
   // ==========================================
-  // ACTIVITY MESSAGES
+  // MODULE 01: ACTIVITY MESSAGES
   // ==========================================
 
   function showActivityMessage(message, color = '') {
     activityMessage.textContent = message;
     activityMessage.style.color = color || 'var(--yellow-dim)';
   }
-
-  // ==========================================
-  // SELECTED CLASSES
-  // ==========================================
 
   function getSelectedClasses() {
     return Array.from(
@@ -1527,10 +1755,6 @@
     });
   }
 
-  // ==========================================
-  // RESET FORM
-  // ==========================================
-
   function resetActivityForm() {
     activityForm.reset();
     activityId.value = '';
@@ -1542,7 +1766,7 @@
   }
 
   // ==========================================
-  // LOAD ACTIVITIES
+  // MODULE 01: LOAD ACTIVITIES
   // ==========================================
 
   async function loadActivities() {
@@ -1561,31 +1785,23 @@
 
     } catch (error) {
       console.error(error);
-
-      activityList.textContent =
-        'DATABASE ERROR. UNABLE TO LOAD ACTIVITIES.';
-
-      showActivityMessage(
-        'ERROR ACCESSING ACTIVITY DATABASE.',
-        'var(--red)'
-      );
+      activityList.textContent = 'DATABASE ERROR. UNABLE TO LOAD ACTIVITIES.';
+      showActivityMessage('ERROR ACCESSING ACTIVITY DATABASE.', 'var(--red)');
     }
   }
 
   // ==========================================
-  // RENDER ACTIVITIES
+  // MODULE 01: RENDER ACTIVITIES
   // ==========================================
 
   function renderActivities() {
     activityList.replaceChildren();
-
     activityCount.textContent = `${activities.length} RECORDS`;
 
     if (activities.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'activity-empty';
       empty.textContent = 'NO REGISTERED ACTIVITIES.';
-
       activityList.appendChild(empty);
       return;
     }
@@ -1599,13 +1815,8 @@
 
       const meta = document.createElement('div');
       meta.className = 'activity-meta';
-
-      const classes = Array.isArray(activity.clases)
-        ? activity.clases.join(' / ')
-        : '';
-
       meta.textContent =
-        `YEAR: ${activity.anio} // CLASSES: ${classes}`;
+        `YEAR: ${activity.anio} // CLASSES: ${(activity.clases || []).join(' / ')}`;
 
       const status = document.createElement('span');
       status.className = 'activity-status';
@@ -1630,11 +1841,7 @@
         restoreButton.className = 'terminal-button secondary';
         restoreButton.type = 'button';
         restoreButton.textContent = '[ RESTORE ]';
-
-        restoreButton.addEventListener('click', () => {
-          restoreActivity(activity.id);
-        });
-
+        restoreButton.addEventListener('click', () => restoreActivity(activity.id));
         actions.appendChild(restoreButton);
 
       } else {
@@ -1642,31 +1849,19 @@
         editButton.className = 'terminal-button secondary';
         editButton.type = 'button';
         editButton.textContent = '[ EDIT ]';
-
-        editButton.addEventListener('click', () => {
-          editActivity(activity.id);
-        });
+        editButton.addEventListener('click', () => editActivity(activity.id));
 
         const toggleButton = document.createElement('button');
         toggleButton.className = 'terminal-button secondary';
         toggleButton.type = 'button';
-
-        toggleButton.textContent = activity.activa
-          ? '[ DEACTIVATE ]'
-          : '[ ACTIVATE ]';
-
-        toggleButton.addEventListener('click', () => {
-          toggleActivity(activity.id);
-        });
+        toggleButton.textContent = activity.activa ? '[ DEACTIVATE ]' : '[ ACTIVATE ]';
+        toggleButton.addEventListener('click', () => toggleActivity(activity.id));
 
         const archiveButton = document.createElement('button');
         archiveButton.className = 'terminal-button danger';
         archiveButton.type = 'button';
         archiveButton.textContent = '[ ARCHIVE ]';
-
-        archiveButton.addEventListener('click', () => {
-          archiveActivity(activity.id);
-        });
+        archiveButton.addEventListener('click', () => archiveActivity(activity.id));
 
         actions.append(editButton, toggleButton, archiveButton);
       }
@@ -1677,7 +1872,7 @@
   }
 
   // ==========================================
-  // CREATE / UPDATE ACTIVITY
+  // MODULE 01: CREATE / UPDATE ACTIVITY
   // ==========================================
 
   activityForm.addEventListener('submit', async (event) => {
@@ -1729,9 +1924,7 @@
       resetActivityForm();
 
       showActivityMessage(
-        id
-          ? 'ACTIVITY UPDATED SUCCESSFULLY.'
-          : 'ACTIVITY CREATED SUCCESSFULLY.',
+        id ? 'ACTIVITY UPDATED SUCCESSFULLY.' : 'ACTIVITY CREATED SUCCESSFULLY.',
         'var(--green)'
       );
 
@@ -1739,11 +1932,7 @@
 
     } catch (error) {
       console.error(error);
-
-      showActivityMessage(
-        'DATABASE ERROR. ACTIVITY COULD NOT BE SAVED.',
-        'var(--red)'
-      );
+      showActivityMessage('DATABASE ERROR. ACTIVITY COULD NOT BE SAVED.', 'var(--red)');
 
     } finally {
       saveActivityButton.disabled = false;
@@ -1752,10 +1941,6 @@
         : '[ SAVE ACTIVITY ]';
     }
   });
-
-  // ==========================================
-  // EDIT ACTIVITY
-  // ==========================================
 
   function editActivity(id) {
     const activity = activities.find(item => item.id === id);
@@ -1772,23 +1957,17 @@
     cancelEditButton.hidden = false;
 
     showActivityMessage(`EDITING ACTIVITY ID: ${activity.id}`);
-
     activityName.focus();
   }
-
-  // ==========================================
-  // CANCEL EDIT
-  // ==========================================
 
   cancelEditButton.addEventListener('click', resetActivityForm);
 
   // ==========================================
-  // ACTIVATE / DEACTIVATE
+  // MODULE 01: ACTIVATE / DEACTIVATE
   // ==========================================
 
   async function toggleActivity(id) {
     const activity = activities.find(item => item.id === id);
-
     if (!activity || activity.archivada) return;
 
     const newStatus = !activity.activa;
@@ -1811,21 +1990,16 @@
 
     } catch (error) {
       console.error(error);
-
-      showActivityMessage(
-        'UNABLE TO CHANGE ACTIVITY STATUS.',
-        'var(--red)'
-      );
+      showActivityMessage('UNABLE TO CHANGE ACTIVITY STATUS.', 'var(--red)');
     }
   }
 
   // ==========================================
-  // ARCHIVE ACTIVITY
+  // MODULE 01: ARCHIVE / RESTORE ACTIVITY
   // ==========================================
 
   async function archiveActivity(id) {
     const activity = activities.find(item => item.id === id);
-
     if (!activity || activity.archivada) return;
 
     const confirmed = window.confirm(
@@ -1839,41 +2013,24 @@
     try {
       const { error } = await supabaseClient
         .from('tha_actividades')
-        .update({
-          activa: false,
-          archivada: true
-        })
+        .update({ activa: false, archivada: true })
         .eq('id', id)
         .eq('archivada', false);
 
       if (error) throw error;
 
       resetActivityForm();
-
-      showActivityMessage(
-        'ACTIVITY ARCHIVED. EVALUATION HISTORY PRESERVED.',
-        'var(--green)'
-      );
-
+      showActivityMessage('ACTIVITY ARCHIVED. EVALUATION HISTORY PRESERVED.', 'var(--green)');
       await loadActivities();
 
     } catch (error) {
       console.error(error);
-
-      showActivityMessage(
-        'UNABLE TO ARCHIVE ACTIVITY.',
-        'var(--red)'
-      );
+      showActivityMessage('UNABLE TO ARCHIVE ACTIVITY.', 'var(--red)');
     }
   }
 
-  // ==========================================
-  // RESTORE ACTIVITY
-  // ==========================================
-
   async function restoreActivity(id) {
     const activity = activities.find(item => item.id === id);
-
     if (!activity || !activity.archivada) return;
 
     const confirmed = window.confirm(
@@ -1887,34 +2044,23 @@
     try {
       const { error } = await supabaseClient
         .from('tha_actividades')
-        .update({
-          archivada: false,
-          activa: false
-        })
+        .update({ archivada: false, activa: false })
         .eq('id', id)
         .eq('archivada', true);
 
       if (error) throw error;
 
-      showActivityMessage(
-        'ACTIVITY RESTORED. CURRENT STATUS: INACTIVE.',
-        'var(--green)'
-      );
-
+      showActivityMessage('ACTIVITY RESTORED. CURRENT STATUS: INACTIVE.', 'var(--green)');
       await loadActivities();
 
     } catch (error) {
       console.error(error);
-
-      showActivityMessage(
-        'UNABLE TO RESTORE ACTIVITY.',
-        'var(--red)'
-      );
+      showActivityMessage('UNABLE TO RESTORE ACTIVITY.', 'var(--red)');
     }
   }
 
   // ==========================================
-  // EVALUATION RECORDS: MESSAGES
+  // MODULE 02: RECORDS MESSAGES / FILTERS
   // ==========================================
 
   function showRecordsMessage(message, color = '') {
@@ -1922,14 +2068,10 @@
     recordsMessage.style.color = color || 'var(--yellow-dim)';
   }
 
-  // ==========================================
-  // EVALUATION RECORDS: LOAD ACTIVITIES
-  // ==========================================
-
   async function loadRecordsActivities() {
     if (recordsActivitiesLoaded) return;
 
-    recordsActivity.innerHTML = '';
+    recordsActivity.replaceChildren();
 
     const defaultOption = document.createElement('option');
     defaultOption.value = '';
@@ -1947,14 +2089,9 @@
       (data || []).forEach(activity => {
         const option = document.createElement('option');
         option.value = String(activity.id);
-
-        const archivedLabel = activity.archivada
-          ? ' [ARCHIVED]'
-          : '';
-
         option.textContent =
-          `YEAR ${activity.anio} // ${activity.nombre}${archivedLabel}`;
-
+          `YEAR ${activity.anio} // ${activity.nombre}` +
+          (activity.archivada ? ' [ARCHIVED]' : '');
         recordsActivity.appendChild(option);
       });
 
@@ -1962,17 +2099,9 @@
 
     } catch (error) {
       console.error(error);
-
-      showRecordsMessage(
-        'WARNING: ACTIVITY FILTER COULD NOT BE LOADED.',
-        'var(--red)'
-      );
+      showRecordsMessage('WARNING: ACTIVITY FILTER COULD NOT BE LOADED.', 'var(--red)');
     }
   }
-
-  // ==========================================
-  // EVALUATION RECORDS: FILTERS
-  // ==========================================
 
   function getRecordsFilters() {
     return {
@@ -1994,109 +2123,83 @@
   });
 
   // ==========================================
-  // EVALUATION RECORDS: LOAD RECORDS
+  // MODULE 02: LOAD RECORDS
   // ==========================================
 
-  
-async function loadEvaluationRecords(page = 0) {
-  recordsPage = Math.max(0, page);
+  async function loadEvaluationRecords(page = 0) {
+    recordsPage = Math.max(0, page);
+    recordsTableBody.replaceChildren();
 
-  recordsTableBody.replaceChildren();
+    const loadingRow = document.createElement('tr');
+    const loadingCell = document.createElement('td');
+    loadingCell.colSpan = 6;
+    loadingCell.className = 'records-empty';
+    loadingCell.textContent = 'ACCESSING EVALUATION DATABASE...';
+    loadingRow.appendChild(loadingCell);
+    recordsTableBody.appendChild(loadingRow);
 
-  const loadingRow = document.createElement('tr');
-  const loadingCell = document.createElement('td');
+    showRecordsMessage('QUERYING DATABASE...');
+    recordsCount.textContent = '...';
+    recordsPrevious.disabled = true;
+    recordsNext.disabled = true;
 
-  loadingCell.colSpan = 6;
-  loadingCell.className = 'records-empty';
-  loadingCell.textContent = 'ACCESSING EVALUATION DATABASE...';
+    const filters = getRecordsFilters();
 
-  loadingRow.appendChild(loadingCell);
-  recordsTableBody.appendChild(loadingRow);
+    try {
+      let query = supabaseClient
+        .from('tha_evaluaciones')
+        .select(
+          'id, actividad_id, actividad_nombre, personaje, anio, clase, numero, resultado, codigo, creada_en',
+          { count: 'exact' }
+        )
+        .order('creada_en', { ascending: false })
+        .range(
+          recordsPage * RECORDS_PAGE_SIZE,
+          (recordsPage * RECORDS_PAGE_SIZE) + RECORDS_PAGE_SIZE - 1
+        );
 
-  showRecordsMessage('QUERYING DATABASE...');
-  recordsCount.textContent = '...';
+      if (filters.year) query = query.eq('anio', Number(filters.year));
+      if (filters.className) query = query.eq('clase', filters.className);
+      if (filters.activityId) query = query.eq('actividad_id', Number(filters.activityId));
+      if (filters.character) query = query.ilike('personaje', `%${filters.character}%`);
 
-  recordsPrevious.disabled = true;
-  recordsNext.disabled = true;
+      const { data, error, count } = await query;
+      if (error) throw error;
 
-  const filters = getRecordsFilters();
+      recordsTotal = count ?? (data || []).length;
 
-  try {
-    let query = supabaseClient
-      .from('tha_evaluaciones')
-      .select(
-        'id, actividad_id, actividad_nombre, personaje, anio, clase, numero, resultado, codigo, creada_en',
-        { count: 'exact' }
-      )
-      .order('creada_en', { ascending: false })
-      .range(
-        recordsPage * RECORDS_PAGE_SIZE,
-        (recordsPage * RECORDS_PAGE_SIZE) + RECORDS_PAGE_SIZE - 1
+      renderEvaluationRecords(data || []);
+      updateRecordsPagination();
+      recordsCount.textContent = String(recordsTotal);
+
+      showRecordsMessage(
+        recordsTotal === 0
+          ? 'NO RECORDS MATCH THE SELECTED FILTERS.'
+          : 'DATABASE QUERY COMPLETED SUCCESSFULLY.',
+        recordsTotal === 0 ? 'var(--yellow-dim)' : 'var(--green)'
       );
 
-    if (filters.year) {
-      query = query.eq('anio', Number(filters.year));
+    } catch (error) {
+      console.error(error);
+
+      recordsTotal = 0;
+      recordsCount.textContent = '0';
+
+      renderRecordsEmpty('DATABASE ERROR. UNABLE TO LOAD EVALUATION RECORDS.');
+      updateRecordsPagination();
+
+      showRecordsMessage(
+        `DATABASE ERROR: ${error.message || error.code || 'UNKNOWN ERROR'}`,
+        'var(--red)'
+      );
     }
-
-    if (filters.className) {
-      query = query.eq('clase', filters.className);
-    }
-
-    if (filters.activityId) {
-      query = query.eq('actividad_id', Number(filters.activityId));
-    }
-
-    if (filters.character) {
-      query = query.ilike('personaje', `%${filters.character}%`);
-    }
-
-    const { data, error, count } = await query;
-
-    if (error) throw error;
-
-    recordsTotal = count ?? (data || []).length;
-
-    renderEvaluationRecords(data || []);
-    updateRecordsPagination();
-
-    recordsCount.textContent = String(recordsTotal);
-
-    showRecordsMessage(
-      recordsTotal === 0
-        ? 'NO RECORDS MATCH THE SELECTED FILTERS.'
-        : 'DATABASE QUERY COMPLETED SUCCESSFULLY.',
-      recordsTotal === 0 ? 'var(--yellow-dim)' : 'var(--green)'
-    );
-
-  } catch (error) {
-    console.error(error);
-
-    recordsTotal = 0;
-    recordsCount.textContent = '0';
-
-    renderRecordsEmpty(
-      'DATABASE ERROR. UNABLE TO LOAD EVALUATION RECORDS.'
-    );
-
-    updateRecordsPagination();
-
-    showRecordsMessage(
-      `DATABASE ERROR: ${error.message || error.code || 'UNKNOWN ERROR'}`,
-      'var(--red)'
-    );
   }
-}
-
-  // ==========================================
-  // EVALUATION RECORDS: EMPTY STATE
-  // ==========================================
 
   function renderRecordsEmpty(message) {
     recordsTableBody.replaceChildren();
 
     const row = document.createElement('tr');
     const cell = document.createElement('td');
-
     cell.colSpan = 6;
     cell.className = 'records-empty';
     cell.textContent = message;
@@ -2105,9 +2208,18 @@ async function loadEvaluationRecords(page = 0) {
     recordsTableBody.appendChild(row);
   }
 
-  // ==========================================
-  // EVALUATION RECORDS: RENDER TABLE
-  // ==========================================
+  function formatRecordDate(value) {
+    if (!value) return '—';
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+      ? '—'
+      : new Intl.DateTimeFormat('es-AR', {
+          dateStyle: 'short',
+          timeStyle: 'short'
+        }).format(date);
+  }
 
   function renderEvaluationRecords(records) {
     recordsTableBody.replaceChildren();
@@ -2128,32 +2240,17 @@ async function loadEvaluationRecords(page = 0) {
       activityCell.textContent = record.actividad_nombre || '—';
 
       const courseCell = document.createElement('td');
-      courseCell.textContent =
-        `${record.anio ?? '—'} / ${record.clase || '—'}`;
+      courseCell.textContent = `${record.anio ?? '—'} / ${record.clase || '—'}`;
 
       const resultCell = document.createElement('td');
       resultCell.className = 'record-result';
-      resultCell.textContent =
-        `${record.numero ?? '—'} // ${record.resultado || '—'}`;
+      resultCell.textContent = `${record.numero ?? '—'} // ${record.resultado || '—'}`;
 
       const dateCell = document.createElement('td');
-
-      if (record.creada_en) {
-        const date = new Date(record.creada_en);
-
-        dateCell.textContent = Number.isNaN(date.getTime())
-          ? '—'
-          : new Intl.DateTimeFormat('es-AR', {
-              dateStyle: 'short',
-              timeStyle: 'short'
-            }).format(date);
-      } else {
-        dateCell.textContent = '—';
-      }
+      dateCell.textContent = formatRecordDate(record.creada_en);
 
       const codeCell = document.createElement('td');
       const code = document.createElement('code');
-
       code.textContent = record.codigo || '—';
       codeCell.appendChild(code);
 
@@ -2170,416 +2267,841 @@ async function loadEvaluationRecords(page = 0) {
     });
   }
 
-  // ==========================================
-  // EVALUATION RECORDS: PAGINATION
-  // ==========================================
-
   function updateRecordsPagination() {
-    const totalPages = Math.max(
-      1,
-      Math.ceil(recordsTotal / RECORDS_PAGE_SIZE)
-    );
+    const totalPages = Math.max(1, Math.ceil(recordsTotal / RECORDS_PAGE_SIZE));
 
-    recordsPageInfo.textContent =
-      `PAGE ${recordsPage + 1} OF ${totalPages}`;
-
+    recordsPageInfo.textContent = `PAGE ${recordsPage + 1} OF ${totalPages}`;
     recordsPrevious.disabled = recordsPage <= 0;
-
-    recordsNext.disabled =
-      (recordsPage + 1) * RECORDS_PAGE_SIZE >= recordsTotal;
+    recordsNext.disabled = (recordsPage + 1) * RECORDS_PAGE_SIZE >= recordsTotal;
   }
 
   recordsPrevious.addEventListener('click', async () => {
     if (recordsPage <= 0) return;
-
     await loadEvaluationRecords(recordsPage - 1);
   });
 
   recordsNext.addEventListener('click', async () => {
     if ((recordsPage + 1) * RECORDS_PAGE_SIZE >= recordsTotal) return;
-
     await loadEvaluationRecords(recordsPage + 1);
   });
 
   // ==========================================
-// OFFICIAL SELECTION: MESSAGES
-// ==========================================
+  // MODULE 03: OFFICIAL MESSAGES / ACTIVITIES
+  // ==========================================
 
-function showOfficialMessage(message, color = '') {
-  officialMessage.textContent = message;
-  officialMessage.style.color = color || 'var(--yellow-dim)';
-}
-
-
-// ==========================================
-// OFFICIAL SELECTION: LOAD ACTIVITIES
-// ==========================================
-
-async function loadOfficialActivities() {
-  if (officialActivitiesLoaded) return;
-
-  officialActivity.replaceChildren();
-
-  const defaultOption = document.createElement('option');
-  defaultOption.value = '';
-  defaultOption.textContent = 'SELECT ACTIVITY';
-  officialActivity.appendChild(defaultOption);
-
-  try {
-    const { data, error } = await supabaseClient
-      .from('tha_actividades')
-      .select('id, nombre, anio, archivada')
-      .order('nombre', { ascending: true });
-
-    if (error) throw error;
-
-    (data || []).forEach(activity => {
-      const option = document.createElement('option');
-
-      option.value = String(activity.id);
-
-      option.textContent =
-        `YEAR ${activity.anio} // ${activity.nombre}` +
-        (activity.archivada ? ' [ARCHIVED]' : '');
-
-      officialActivity.appendChild(option);
-    });
-
-    officialActivitiesLoaded = true;
-
-  } catch (error) {
-    console.error(error);
-
-    showOfficialMessage(
-      'UNABLE TO LOAD ACTIVITY DATABASE.',
-      'var(--red)'
-    );
-  }
-}
-
-
-// ==========================================
-// OFFICIAL SELECTION: FILTERS
-// ==========================================
-
-officialFilterForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-
-  if (!officialActivity.value) {
-    showOfficialMessage(
-      'PLEASE SELECT AN ACTIVITY FIRST.',
-      'var(--red)'
-    );
-    return;
+  function showOfficialMessage(message, color = '') {
+    officialMessage.textContent = message;
+    officialMessage.style.color = color || 'var(--yellow-dim)';
   }
 
-  await loadOfficialEvaluations();
-});
+  async function loadOfficialActivities() {
+    if (officialActivitiesLoaded) return;
 
+    officialActivity.replaceChildren();
 
-clearOfficialFilters.addEventListener('click', () => {
-  officialFilterForm.reset();
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '';
+    defaultOption.textContent = 'SELECT ACTIVITY';
+    officialActivity.appendChild(defaultOption);
 
-  officialEvaluations = [];
-  officialSelections = [];
+    try {
+      const { data, error } = await supabaseClient
+        .from('tha_actividades')
+        .select('id, nombre, anio, archivada')
+        .order('nombre', { ascending: true });
 
-  officialCount.textContent = '0';
+      if (error) throw error;
 
-  renderOfficialEmpty('SELECT AN ACTIVITY TO BEGIN.');
+      (data || []).forEach(activity => {
+        const option = document.createElement('option');
+        option.value = String(activity.id);
+        option.textContent =
+          `YEAR ${activity.anio} // ${activity.nombre}` +
+          (activity.archivada ? ' [ARCHIVED]' : '');
+        officialActivity.appendChild(option);
+      });
 
-  showOfficialMessage('');
-});
+      officialActivitiesLoaded = true;
 
+    } catch (error) {
+      console.error(error);
+      showOfficialMessage('UNABLE TO LOAD ACTIVITY DATABASE.', 'var(--red)');
+    }
+  }
 
-// ==========================================
-// OFFICIAL SELECTION: LOAD DATA
-// ==========================================
+  officialFilterForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
 
-async function loadOfficialEvaluations() {
-  officialTableBody.replaceChildren();
-
-  renderOfficialEmpty('ACCESSING EVALUATION DATABASE...');
-
-  officialCount.textContent = '...';
-
-  showOfficialMessage('QUERYING DATABASE...');
-
-  try {
-    const activityId = Number(officialActivity.value);
-
-    let query = supabaseClient
-      .from('tha_evaluaciones')
-      .select(
-        'id, actividad_id, actividad_nombre, personaje, anio, clase, numero, resultado, codigo, creada_en'
-      )
-      .eq('actividad_id', activityId)
-      .order('creada_en', { ascending: true })
-      .order('id', { ascending: true });
-
-    if (officialYear.value) {
-      query = query.eq('anio', Number(officialYear.value));
+    if (!officialActivity.value) {
+      showOfficialMessage('PLEASE SELECT AN ACTIVITY FIRST.', 'var(--red)');
+      return;
     }
 
-    if (officialClass.value) {
-      query = query.eq('clase', officialClass.value);
-    }
+    await loadOfficialEvaluations();
+  });
 
-    if (officialCharacter.value.trim()) {
-      query = query.ilike(
-        'personaje',
-        `%${officialCharacter.value.trim()}%`
-      );
-    }
-
-    const { data: evaluations, error: evaluationError } = await query;
-
-    if (evaluationError) throw evaluationError;
-
-    const { data: selections, error: selectionError } = await supabaseClient
-      .from('tha_resultados_oficiales')
-      .select('id, actividad_id, personaje_key, evaluacion_id, seleccionado_en')
-      .eq('actividad_id', activityId)
-      .order('seleccionado_en', { ascending: false })
-      .order('id', { ascending: false });
-
-    if (selectionError) throw selectionError;
-
-    officialEvaluations = evaluations || [];
-
-    // Keep only the most recent selection for each character.
-    const latestSelections = new Map();
-
-    (selections || []).forEach(selection => {
-      const key = selection.personaje_key;
-
-      if (!latestSelections.has(key)) {
-        latestSelections.set(key, selection);
-      }
-    });
-
-    officialSelections = Array.from(latestSelections.values());
-
-    renderOfficialEvaluations();
-
-    officialCount.textContent = String(officialEvaluations.length);
-
-    showOfficialMessage(
-      officialEvaluations.length
-        ? 'EVALUATION HISTORY LOADED SUCCESSFULLY.'
-        : 'NO EVALUATIONS MATCH THE SELECTED FILTERS.',
-      officialEvaluations.length
-        ? 'var(--green)'
-        : 'var(--yellow-dim)'
-    );
-
-  } catch (error) {
-    console.error(error);
+  clearOfficialFilters.addEventListener('click', () => {
+    officialFilterForm.reset();
 
     officialEvaluations = [];
     officialSelections = [];
-
     officialCount.textContent = '0';
 
-    renderOfficialEmpty('DATABASE ERROR. UNABLE TO LOAD EVALUATIONS.');
-
-    showOfficialMessage(
-      `DATABASE ERROR: ${error.message || error.code || 'UNKNOWN ERROR'}`,
-      'var(--red)'
-    );
-  }
-}
-
-
-// ==========================================
-// OFFICIAL SELECTION: EMPTY STATE
-// ==========================================
-
-function renderOfficialEmpty(message) {
-  officialTableBody.replaceChildren();
-
-  const row = document.createElement('tr');
-  const cell = document.createElement('td');
-
-  cell.colSpan = 6;
-  cell.className = 'records-empty';
-  cell.textContent = message;
-
-  row.appendChild(cell);
-  officialTableBody.appendChild(row);
-}
-
-
-// ==========================================
-// OFFICIAL SELECTION: RENDER TABLE
-// ==========================================
-
-function renderOfficialEvaluations() {
-  officialTableBody.replaceChildren();
-
-  if (officialEvaluations.length === 0) {
-    renderOfficialEmpty('NO EVALUATION RECORDS FOUND.');
-    return;
-  }
-
-  const currentSelections = new Map();
-
-  officialSelections.forEach(selection => {
-    currentSelections.set(
-      selection.personaje_key,
-      selection.evaluacion_id
-    );
+    renderOfficialEmpty('SELECT AN ACTIVITY TO BEGIN.');
+    showOfficialMessage('');
   });
 
-  officialEvaluations.forEach(record => {
-    const row = document.createElement('tr');
+  // ==========================================
+  // MODULE 03: LOAD OFFICIAL DATA
+  // ==========================================
 
-    const characterKey = (record.personaje || '').trim().toLowerCase();
+  async function loadOfficialEvaluations() {
+    officialTableBody.replaceChildren();
+    renderOfficialEmpty('ACCESSING EVALUATION DATABASE...');
 
-    const selectedId = currentSelections.get(characterKey);
-    const isOfficial = Number(selectedId) === Number(record.id);
+    officialCount.textContent = '...';
+    showOfficialMessage('QUERYING DATABASE...');
 
-    if (isOfficial) {
-      row.style.background = 'rgba(186, 255, 155, 0.09)';
-    }
+    try {
+      const activityId = Number(officialActivity.value);
 
-    const characterCell = document.createElement('td');
-    characterCell.className = 'record-character';
-    characterCell.textContent = record.personaje || '—';
+      let query = supabaseClient
+        .from('tha_evaluaciones')
+        .select(
+          'id, actividad_id, actividad_nombre, personaje, anio, clase, numero, resultado, codigo, creada_en'
+        )
+        .eq('actividad_id', activityId)
+        .order('creada_en', { ascending: true })
+        .order('id', { ascending: true });
 
-    const courseCell = document.createElement('td');
-    courseCell.textContent =
-      `${record.anio ?? '—'} / ${record.clase || '—'}`;
+      if (officialYear.value) query = query.eq('anio', Number(officialYear.value));
+      if (officialClass.value) query = query.eq('clase', officialClass.value);
 
-    const resultCell = document.createElement('td');
-    resultCell.className = 'record-result';
-    resultCell.textContent =
-      `${record.numero ?? '—'} // ${record.resultado || '—'}`;
+      if (officialCharacter.value.trim()) {
+        query = query.ilike('personaje', `%${officialCharacter.value.trim()}%`);
+      }
 
-    const dateCell = document.createElement('td');
+      const { data: evaluations, error: evaluationError } = await query;
+      if (evaluationError) throw evaluationError;
 
-    if (record.creada_en) {
-      const date = new Date(record.creada_en);
+      const { data: selections, error: selectionError } = await supabaseClient
+        .from('tha_resultados_oficiales')
+        .select('id, actividad_id, personaje_key, evaluacion_id, seleccionado_en')
+        .eq('actividad_id', activityId)
+        .order('seleccionado_en', { ascending: false })
+        .order('id', { ascending: false });
 
-      dateCell.textContent = Number.isNaN(date.getTime())
-        ? '—'
-        : new Intl.DateTimeFormat('es-AR', {
-            dateStyle: 'short',
-            timeStyle: 'short'
-          }).format(date);
-    } else {
-      dateCell.textContent = '—';
-    }
+      if (selectionError) throw selectionError;
 
-    const codeCell = document.createElement('td');
-    const code = document.createElement('code');
+      officialEvaluations = evaluations || [];
 
-    code.textContent = record.codigo || '—';
-    codeCell.appendChild(code);
+      const latestSelections = new Map();
 
-    const selectionCell = document.createElement('td');
-
-    if (isOfficial) {
-      const officialLabel = document.createElement('span');
-
-      officialLabel.textContent = '★ OFFICIAL';
-      officialLabel.style.color = 'var(--green)';
-      officialLabel.style.fontWeight = 'bold';
-      officialLabel.style.whiteSpace = 'nowrap';
-
-      selectionCell.appendChild(officialLabel);
-
-    } else {
-      const selectButton = document.createElement('button');
-
-      selectButton.type = 'button';
-      selectButton.className = 'terminal-button secondary';
-      selectButton.textContent = '[ SELECT ]';
-      selectButton.style.margin = '0';
-      selectButton.style.padding = '7px 9px';
-
-      selectButton.addEventListener('click', () => {
-        selectOfficialResult(record);
+      (selections || []).forEach(selection => {
+        if (!latestSelections.has(selection.personaje_key)) {
+          latestSelections.set(selection.personaje_key, selection);
+        }
       });
 
-      selectionCell.appendChild(selectButton);
+      officialSelections = Array.from(latestSelections.values());
+
+      renderOfficialEvaluations();
+      officialCount.textContent = String(officialEvaluations.length);
+
+      showOfficialMessage(
+        officialEvaluations.length
+          ? 'EVALUATION HISTORY LOADED SUCCESSFULLY.'
+          : 'NO EVALUATIONS MATCH THE SELECTED FILTERS.',
+        officialEvaluations.length ? 'var(--green)' : 'var(--yellow-dim)'
+      );
+
+    } catch (error) {
+      console.error(error);
+
+      officialEvaluations = [];
+      officialSelections = [];
+      officialCount.textContent = '0';
+
+      renderOfficialEmpty('DATABASE ERROR. UNABLE TO LOAD EVALUATIONS.');
+
+      showOfficialMessage(
+        `DATABASE ERROR: ${error.message || error.code || 'UNKNOWN ERROR'}`,
+        'var(--red)'
+      );
+    }
+  }
+
+  function renderOfficialEmpty(message) {
+    officialTableBody.replaceChildren();
+
+    const row = document.createElement('tr');
+    const cell = document.createElement('td');
+    cell.colSpan = 6;
+    cell.className = 'records-empty';
+    cell.textContent = message;
+
+    row.appendChild(cell);
+    officialTableBody.appendChild(row);
+  }
+
+  function renderOfficialEvaluations() {
+    officialTableBody.replaceChildren();
+
+    if (officialEvaluations.length === 0) {
+      renderOfficialEmpty('NO EVALUATION RECORDS FOUND.');
+      return;
     }
 
-    row.append(
-      characterCell,
-      courseCell,
-      resultCell,
-      dateCell,
-      codeCell,
-      selectionCell
-    );
+    const currentSelections = new Map();
 
-    officialTableBody.appendChild(row);
-  });
-}
+    officialSelections.forEach(selection => {
+      currentSelections.set(selection.personaje_key, selection.evaluacion_id);
+    });
 
+    officialEvaluations.forEach(record => {
+      const row = document.createElement('tr');
+      const characterKey = (record.personaje || '').trim().toLowerCase();
 
-// ==========================================
-// OFFICIAL SELECTION: SELECT RESULT
-// ==========================================
+      const selectedId = currentSelections.get(characterKey);
+      const isOfficial = Number(selectedId) === Number(record.id);
 
-async function selectOfficialResult(record) {
-  const currentSelection = officialSelections.find(selection =>
-    selection.personaje_key ===
-    (record.personaje || '').trim().toLowerCase()
-  );
-
-  const confirmed = window.confirm(
-    `SELECT THIS RESULT AS OFFICIAL?\n\n` +
-    `CHARACTER: ${record.personaje}\n` +
-    `ACTIVITY: ${record.actividad_nombre}\n` +
-    `RESULT: ${record.numero} // ${record.resultado}\n\n` +
-    (
-      currentSelection
-        ? 'This will replace the current official selection. Previous selections will be preserved.'
-        : 'This will establish the first official selection for this character and activity.'
-    )
-  );
-
-  if (!confirmed) return;
-
-  showOfficialMessage('REGISTERING OFFICIAL SELECTION...');
-
-  try {
-    const { data, error } = await supabaseClient.rpc(
-      'tha_seleccionar_oficial',
-      {
-        p_actividad_id: record.actividad_id,
-        p_evaluacion_id: record.id
+      if (isOfficial) {
+        row.style.background = 'rgba(186, 255, 155, 0.09)';
       }
-    );
 
-    if (error) throw error;
+      const characterCell = document.createElement('td');
+      characterCell.className = 'record-character';
+      characterCell.textContent = record.personaje || '—';
 
-    console.log('Official selection registered:', data);
+      const courseCell = document.createElement('td');
+      courseCell.textContent = `${record.anio ?? '—'} / ${record.clase || '—'}`;
 
-    showOfficialMessage(
-      'OFFICIAL RESULT SELECTED SUCCESSFULLY.',
-      'var(--green)'
-    );
+      const resultCell = document.createElement('td');
+      resultCell.className = 'record-result';
+      resultCell.textContent = `${record.numero ?? '—'} // ${record.resultado || '—'}`;
 
-    await loadOfficialEvaluations();
+      const dateCell = document.createElement('td');
+      dateCell.textContent = formatRecordDate(record.creada_en);
 
-  } catch (error) {
-    console.error(error);
+      const codeCell = document.createElement('td');
+      const code = document.createElement('code');
+      code.textContent = record.codigo || '—';
+      codeCell.appendChild(code);
 
-    showOfficialMessage(
-      `SELECTION ERROR: ${error.message || error.code || 'UNKNOWN ERROR'}`,
-      'var(--red)'
-    );
+      const selectionCell = document.createElement('td');
+
+      if (isOfficial) {
+        const officialLabel = document.createElement('span');
+        officialLabel.textContent = '★ OFFICIAL';
+        officialLabel.style.color = 'var(--green)';
+        officialLabel.style.fontWeight = 'bold';
+        officialLabel.style.whiteSpace = 'nowrap';
+        selectionCell.appendChild(officialLabel);
+
+      } else {
+        const selectButton = document.createElement('button');
+        selectButton.type = 'button';
+        selectButton.className = 'terminal-button secondary';
+        selectButton.textContent = '[ SELECT ]';
+        selectButton.style.margin = '0';
+        selectButton.style.padding = '7px 9px';
+        selectButton.addEventListener('click', () => selectOfficialResult(record));
+        selectionCell.appendChild(selectButton);
+      }
+
+      row.append(
+        characterCell,
+        courseCell,
+        resultCell,
+        dateCell,
+        codeCell,
+        selectionCell
+      );
+
+      officialTableBody.appendChild(row);
+    });
   }
-}
+
+  async function selectOfficialResult(record) {
+    const currentSelection = officialSelections.find(selection =>
+      selection.personaje_key === (record.personaje || '').trim().toLowerCase()
+    );
+
+    const confirmed = window.confirm(
+      `SELECT THIS RESULT AS OFFICIAL?\n\n` +
+      `CHARACTER: ${record.personaje}\n` +
+      `ACTIVITY: ${record.actividad_nombre}\n` +
+      `RESULT: ${record.numero} // ${record.resultado}\n\n` +
+      (
+        currentSelection
+          ? 'This will replace the current official selection. Previous selections will be preserved.'
+          : 'This will establish the first official selection for this character and activity.'
+      )
+    );
+
+    if (!confirmed) return;
+
+    showOfficialMessage('REGISTERING OFFICIAL SELECTION...');
+
+    try {
+      const { data, error } = await supabaseClient.rpc(
+        'tha_seleccionar_oficial',
+        {
+          p_actividad_id: record.actividad_id,
+          p_evaluacion_id: record.id
+        }
+      );
+
+      if (error) throw error;
+
+      console.log('Official selection registered:', data);
+
+      showOfficialMessage('OFFICIAL RESULT SELECTED SUCCESSFULLY.', 'var(--green)');
+      await loadOfficialEvaluations();
+
+    } catch (error) {
+      console.error(error);
+      showOfficialMessage(
+        `SELECTION ERROR: ${error.message || error.code || 'UNKNOWN ERROR'}`,
+        'var(--red)'
+      );
+    }
+  }
+
+  // ==========================================
+  // MODULE 04: ARCHIVE MESSAGES / UTILITIES
+  // ==========================================
+
+  function showArchiveMessage(message, isError = false) {
+    archiveMessage.textContent = message;
+    archiveMessage.style.color = isError ? 'var(--red)' : 'var(--yellow-dim)';
+  }
+
+  function getCheckedValues(name, numeric = false) {
+    return Array.from(
+      document.querySelectorAll(`input[name="${name}"]:checked`)
+    ).map(input => numeric ? Number(input.value) : input.value);
+  }
+
+  function setCheckedValues(name, values = []) {
+    const normalized = values.map(value => String(value));
+
+    document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+      input.checked = normalized.includes(input.value);
+    });
+  }
+
+  // ==========================================
+  // MODULE 04: HTML SANITIZER
+  // ==========================================
+
+  /*
+    Only a small set of formatting tags is allowed.
+    Scripts, styles, embeds and unsafe attributes are removed.
+    Links are allowed only with safe protocols.
+  */
+
+  function sanitizeArchiveHTML(html) {
+    const parser = new DOMParser();
+    const parsed = parser.parseFromString(
+      `<div>${String(html || '')}</div>`,
+      'text/html'
+    );
+
+    const allowedTags = new Set([
+      'P', 'DIV', 'BR',
+      'STRONG', 'B', 'EM', 'I', 'U',
+      'H2', 'H3',
+      'UL', 'OL', 'LI',
+      'BLOCKQUOTE', 'HR',
+      'A'
+    ]);
+
+    const forbiddenTags = new Set([
+      'SCRIPT', 'STYLE', 'IFRAME', 'OBJECT',
+      'EMBED', 'SVG', 'MATH', 'FORM',
+      'INPUT', 'BUTTON', 'VIDEO', 'AUDIO'
+    ]);
+
+    function cleanNode(node) {
+      Array.from(node.childNodes).forEach(child => {
+        if (child.nodeType === Node.COMMENT_NODE) {
+          child.remove();
+          return;
+        }
+
+        if (child.nodeType !== Node.ELEMENT_NODE) return;
+
+        const tag = child.tagName;
+
+        if (forbiddenTags.has(tag)) {
+          child.remove();
+          return;
+        }
+
+        cleanNode(child);
+
+        if (!allowedTags.has(tag)) {
+          child.replaceWith(...Array.from(child.childNodes));
+          return;
+        }
+
+        Array.from(child.attributes).forEach(attribute => {
+          if (tag === 'A' && attribute.name.toLowerCase() === 'href') {
+            const value = attribute.value.trim();
+
+            if (/^(https?:|mailto:)/i.test(value)) {
+              child.setAttribute('href', value);
+            } else {
+              child.removeAttribute('href');
+            }
+          } else {
+            child.removeAttribute(attribute.name);
+          }
+        });
+
+        if (tag === 'A') {
+          child.setAttribute('target', '_blank');
+          child.setAttribute('rel', 'noopener noreferrer');
+        }
+      });
+    }
+
+    const wrapper = parsed.body.firstElementChild;
+    cleanNode(wrapper);
+
+    return wrapper.innerHTML;
+  }
+
+  // ==========================================
+  // MODULE 04: RICH TEXT TOOLBARS
+  // ==========================================
+
+  let activeArchiveEditor = null;
+
+  document.querySelectorAll('.archive-editor-toolbar').forEach(toolbar => {
+    toolbar.querySelectorAll('[data-command]').forEach(button => {
+      button.addEventListener('mousedown', event => {
+        // Keep the editor selection when clicking toolbar buttons.
+        event.preventDefault();
+      });
+
+      button.addEventListener('click', () => {
+        const editorId = toolbar.dataset.toolbar;
+        const editor = document.getElementById(editorId);
+
+        if (!editor) return;
+
+        activeArchiveEditor = editor;
+        editor.focus();
+
+        const command = button.dataset.command;
+        const value = button.dataset.value || null;
+
+        try {
+          document.execCommand(command, false, value);
+        } catch (error) {
+          console.error('EDITOR COMMAND ERROR:', error);
+        }
+
+        editor.focus();
+      });
+    });
+  });
+
+  [archiveDevelopmentEditor, archiveResolutionEditor].forEach(editor => {
+    editor.addEventListener('focus', () => {
+      activeArchiveEditor = editor;
+    });
+
+    editor.addEventListener('input', () => {
+      // The content is sanitized when saved and when loaded.
+    });
+
+    editor.addEventListener('paste', event => {
+      event.preventDefault();
+
+      const text = (event.clipboardData || window.clipboardData)
+        .getData('text/plain');
+
+      document.execCommand('insertText', false, text);
+    });
+  });
+
+  // ==========================================
+  // MODULE 04: LOAD ARCHIVE DOCUMENTS
+  // ==========================================
+
+  async function loadArchiveDocuments() {
+    showArchiveMessage('LOADING ARCHIVE...');
+    archiveList.textContent = 'ACCESSING ACADEMY ARCHIVE...';
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('tha_academy_archive')
+        .select('*')
+        .order('actualizado_en', { ascending: false });
+
+      if (error) throw error;
+
+      archiveDocuments = data || [];
+      renderArchiveDocuments();
+
+      showArchiveMessage('ARCHIVE LOADED.');
+
+    } catch (error) {
+      console.error('ARCHIVE LOAD ERROR:', error);
+
+      archiveList.textContent = 'DATABASE ERROR. UNABLE TO LOAD ARCHIVE.';
+      showArchiveMessage(
+        `ERROR LOADING ARCHIVE: ${error.message || error.code || 'UNKNOWN ERROR'}`,
+        true
+      );
+    }
+  }
+
+  // ==========================================
+  // MODULE 04: FILTER / RENDER DOCUMENTS
+  // ==========================================
+
+  function renderArchiveDocuments() {
+    const category = archiveCategoryFilter.value;
+    const status = archiveStatusFilter.value;
+    const year = archiveYearFilter.value;
+    const className = archiveClassFilter.value;
+
+    const filtered = archiveDocuments.filter(archiveDoc => {
+      if (category && archiveDoc.categoria !== category) return false;
+
+      if (status === 'false' && archiveDoc.archivado) return false;
+      if (status === 'true' && !archiveDoc.archivado) return false;
+
+      const years = Array.isArray(archiveDoc.anios) ? archiveDoc.anios : [];
+      const classes = Array.isArray(archiveDoc.clases) ? archiveDoc.clases : [];
+
+      if (year && !years.includes(Number(year))) return false;
+      if (className && !classes.includes(className)) return false;
+
+      return true;
+    });
+
+    archiveCount.textContent = String(filtered.length);
+    archiveList.replaceChildren();
+
+    if (filtered.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'activity-empty';
+      empty.textContent = 'NO DOCUMENTS FOUND.';
+      archiveList.appendChild(empty);
+      return;
+    }
+
+    const categoryLabels = {
+      clase: 'CLASS',
+      evento: 'EVENT',
+      actividad: 'ACTIVITY',
+      nota: 'NOTE'
+    };
+
+    filtered.forEach(archiveDoc => {
+      const item = document.createElement('article');
+      item.className = 'activity-item';
+
+      const meta = document.createElement('div');
+      meta.className = 'activity-meta';
+      meta.textContent =
+        `${categoryLabels[archiveDoc.categoria] || 'DOCUMENT'} // ` +
+        `${archiveDoc.archivado ? 'ARCHIVED' : 'ACTIVE'}`;
+
+      const title = document.createElement('h3');
+      title.textContent = `> ${archiveDoc.titulo}`;
+
+      const recipients = document.createElement('p');
+      recipients.className = 'archive-recipients';
+
+      const recipientLabels = [
+        ...(archiveDoc.anios || []).map(value => `${value}° YEAR`),
+        ...(archiveDoc.clases || []).map(value => `CLASS ${value}`)
+      ];
+
+      recipients.textContent = recipientLabels.length
+        ? recipientLabels.join(' / ')
+        : 'GENERAL // ENTIRE ACADEMY';
+
+      const actions = document.createElement('div');
+      actions.className = 'activity-actions';
+
+      const editButton = document.createElement('button');
+      editButton.type = 'button';
+      editButton.className = 'terminal-button secondary';
+      editButton.textContent = '[ EDIT ]';
+      editButton.addEventListener('click', () => openArchiveEditor(archiveDoc));
+
+      const statusButton = document.createElement('button');
+      statusButton.type = 'button';
+      statusButton.className = archiveDoc.archivado
+        ? 'terminal-button secondary'
+        : 'terminal-button danger';
+
+      statusButton.textContent = archiveDoc.archivado
+        ? '[ RESTORE ]'
+        : '[ ARCHIVE ]';
+
+      statusButton.addEventListener('click', () => {
+        changeArchiveStatus(archiveDoc);
+      });
+
+      actions.append(editButton, statusButton);
+
+      const preview = document.createElement('div');
+      preview.className = 'archive-document-preview';
+
+      if (archiveDoc.objetivo) {
+        const objective = document.createElement('div');
+        const objectiveLabel = document.createElement('strong');
+        objectiveLabel.textContent = 'OBJECTIVE: ';
+        objective.append(objectiveLabel, document.createTextNode(archiveDoc.objetivo));
+        preview.appendChild(objective);
+      }
+
+      if (archiveDoc.desarrollo_html) {
+        const development = document.createElement('div');
+        development.className = 'preview-section';
+
+        const heading = document.createElement('strong');
+        heading.textContent = 'DEVELOPMENT';
+
+        const content = document.createElement('div');
+        content.innerHTML = sanitizeArchiveHTML(archiveDoc.desarrollo_html);
+
+        development.append(heading, content);
+        preview.appendChild(development);
+      }
+
+      if (archiveDoc.resolucion_html) {
+        const resolution = document.createElement('div');
+        resolution.className = 'preview-section';
+
+        const heading = document.createElement('strong');
+        heading.textContent = 'RESOLUTION';
+
+        const content = document.createElement('div');
+        content.innerHTML = sanitizeArchiveHTML(archiveDoc.resolucion_html);
+
+        resolution.append(heading, content);
+        preview.appendChild(resolution);
+      }
+
+      item.append(meta, title, recipients, actions);
+
+      if (preview.childNodes.length > 0) {
+        item.appendChild(preview);
+      }
+
+      archiveList.appendChild(item);
+    });
+  }
+
+  searchArchiveButton.addEventListener('click', renderArchiveDocuments);
+
+  archiveCategoryFilter.addEventListener('change', renderArchiveDocuments);
+  archiveStatusFilter.addEventListener('change', renderArchiveDocuments);
+  archiveYearFilter.addEventListener('change', renderArchiveDocuments);
+  archiveClassFilter.addEventListener('change', renderArchiveDocuments);
+
+  // ==========================================
+  // MODULE 04: OPEN / RESET EDITOR
+  // ==========================================
+
+  function resetArchiveEditor() {
+    archiveForm.reset();
+
+    archiveDocumentId.value = '';
+    archiveTitle.value = '';
+    archiveCategory.value = '';
+    archiveObjective.value = '';
+    archiveObservations.value = '';
+
+    archiveDevelopmentEditor.innerHTML = '';
+    archiveResolutionEditor.innerHTML = '';
+
+    setCheckedValues('archiveYear', []);
+    setCheckedValues('archiveClass', []);
+
+    archiveEditorTitle.textContent = 'NEW DOCUMENT';
+    saveArchiveDocument.textContent = '[ SAVE DOCUMENT ]';
+    saveArchiveDocument.disabled = false;
+
+    activeArchiveEditor = null;
+  }
+
+  function openArchiveEditor(archiveDoc = null) {
+    resetArchiveEditor();
+
+    archiveEditor.hidden = false;
+
+    if (archiveDoc) {
+      archiveEditorTitle.textContent = 'EDIT DOCUMENT';
+      saveArchiveDocument.textContent = '[ UPDATE DOCUMENT ]';
+
+      archiveDocumentId.value = archiveDoc.id;
+      archiveTitle.value = archiveDoc.titulo || '';
+      archiveCategory.value = archiveDoc.categoria || '';
+      archiveObjective.value = archiveDoc.objetivo || '';
+      archiveObservations.value = archiveDoc.observaciones || '';
+
+      setCheckedValues('archiveYear', archiveDoc.anios || []);
+      setCheckedValues('archiveClass', archiveDoc.clases || []);
+
+      archiveDevelopmentEditor.innerHTML =
+        sanitizeArchiveHTML(archiveDoc.desarrollo_html || '');
+
+      archiveResolutionEditor.innerHTML =
+        sanitizeArchiveHTML(archiveDoc.resolucion_html || '');
+    }
+
+    archiveEditor.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+
+    archiveTitle.focus();
+  }
+
+  newArchiveDocument.addEventListener('click', () => {
+    openArchiveEditor();
+  });
+
+  cancelArchiveEditor.addEventListener('click', () => {
+    archiveEditor.hidden = true;
+    resetArchiveEditor();
+    showArchiveMessage('DOCUMENT EDITOR CLOSED.');
+  });
+
+  // ==========================================
+  // MODULE 04: SAVE / UPDATE DOCUMENT
+  // ==========================================
+
+  archiveForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const title = archiveTitle.value.trim();
+    const category = archiveCategory.value;
+    const id = archiveDocumentId.value;
+
+    if (!title || !['clase', 'evento', 'actividad', 'nota'].includes(category)) {
+      showArchiveMessage('DOCUMENT TITLE AND CATEGORY ARE REQUIRED.', true);
+      return;
+    }
+
+    const payload = {
+      titulo: title,
+      categoria: category,
+      anios: getCheckedValues('archiveYear', true),
+      clases: getCheckedValues('archiveClass'),
+      objetivo: archiveObjective.value.trim(),
+      desarrollo_html: sanitizeArchiveHTML(archiveDevelopmentEditor.innerHTML),
+      resolucion_html: sanitizeArchiveHTML(archiveResolutionEditor.innerHTML),
+      observaciones: archiveObservations.value.trim()
+    };
+
+    saveArchiveDocument.disabled = true;
+    saveArchiveDocument.textContent = '[ SAVING... ]';
+
+    showArchiveMessage('SAVING DOCUMENT...');
+
+    try {
+      let error;
+
+      if (id) {
+        ({ error } = await supabaseClient
+          .from('tha_academy_archive')
+          .update(payload)
+          .eq('id', Number(id)));
+      } else {
+        ({ error } = await supabaseClient
+          .from('tha_academy_archive')
+          .insert({
+            ...payload,
+            archivado: false
+          }));
+      }
+
+      if (error) throw error;
+
+      archiveEditor.hidden = true;
+      resetArchiveEditor();
+
+      showArchiveMessage(
+        id ? 'DOCUMENT UPDATED SUCCESSFULLY.' : 'DOCUMENT CREATED SUCCESSFULLY.'
+      );
+
+      await loadArchiveDocuments();
+
+    } catch (error) {
+      console.error('ARCHIVE SAVE ERROR:', error);
+
+      showArchiveMessage(
+        `DOCUMENT COULD NOT BE SAVED: ${error.message || error.code || 'UNKNOWN ERROR'}`,
+        true
+      );
+
+    } finally {
+      saveArchiveDocument.disabled = false;
+      saveArchiveDocument.textContent = archiveDocumentId.value
+        ? '[ UPDATE DOCUMENT ]'
+        : '[ SAVE DOCUMENT ]';
+    }
+  });
+
+  // ==========================================
+  // MODULE 04: ARCHIVE / RESTORE DOCUMENT
+  // ==========================================
+
+  async function changeArchiveStatus(archiveDoc) {
+    const isArchived = Boolean(archiveDoc.archivado);
+
+    const confirmed = window.confirm(
+      isArchived
+        ? `RESTORE "${archiveDoc.titulo}"?\n\nThe document will return to the active archive.`
+        : `ARCHIVE "${archiveDoc.titulo}"?\n\nThe document will be preserved and can be restored later.`
+    );
+
+    if (!confirmed) return;
+
+    showArchiveMessage(
+      isArchived ? 'RESTORING DOCUMENT...' : 'ARCHIVING DOCUMENT...'
+    );
+
+    try {
+      const { error } = await supabaseClient
+        .from('tha_academy_archive')
+        .update({ archivado: !isArchived })
+        .eq('id', archiveDoc.id);
+
+      if (error) throw error;
+
+      showArchiveMessage(
+        isArchived ? 'DOCUMENT RESTORED SUCCESSFULLY.' : 'DOCUMENT ARCHIVED SUCCESSFULLY.'
+      );
+
+      await loadArchiveDocuments();
+
+    } catch (error) {
+      console.error('ARCHIVE STATUS ERROR:', error);
+
+      showArchiveMessage(
+        `UNABLE TO CHANGE DOCUMENT STATUS: ${error.message || error.code || 'UNKNOWN ERROR'}`,
+        true
+      );
+    }
+  }
 
   // ==========================================
   // INITIALIZE
   // ==========================================
 
   checkSession();
-
 </script>
 
 </body>
