@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="assets/imagenes/favicon-invitacion.png">
+  <link rel="icon" type="image/png" href="assets/imagenes/favicon-invitacion.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8f5ed">
 
@@ -30,9 +29,7 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       min-height: 100vh;
@@ -45,7 +42,6 @@
     }
 
     /* CIELO */
-
     .sky {
       position: fixed;
       inset: 0;
@@ -82,7 +78,6 @@
     }
 
     /* LIBRO */
-
     .page {
       position: relative;
       z-index: 1;
@@ -101,55 +96,124 @@
         inset 0 0 35px rgba(182, 154, 91, .035);
     }
 
-/* CONTROL MUSICAL */
+    /* CONTROL MUSICAL DESPLEGABLE */
+    .music-control {
+      position: absolute;
+      top: 15px;
+      left: 18px;
+      z-index: 15;
+    }
 
-.music-toggle {
-  position: absolute;
-  top: 15px;
-  left: 18px;
-  z-index: 5;
+    .music-toggle {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: none;
+      background: transparent;
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      opacity: .8;
+      transition: color .4s ease, transform .4s ease, opacity .4s ease, filter .4s ease;
+    }
 
-  width: 30px;
-  height: 30px;
+    .music-toggle:hover,
+    .music-toggle.is-open {
+      opacity: 1;
+      transform: scale(1.15);
+      color: var(--gold-dark);
+    }
 
-  display: grid;
-  place-items: center;
+    .music-toggle.is-playing {
+      opacity: 1;
+      color: var(--gold-dark);
+      filter: drop-shadow(0 0 5px rgba(182, 154, 91, .55));
+    }
 
-  border: none;
-  background: transparent;
-  color: var(--gold);
+    .music-toggle:focus-visible,
+    .music-play:focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 50%;
+    }
 
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 24px;
-  line-height: 1;
+    .music-panel {
+      position: absolute;
+      top: 38px;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 82px;
+      padding: 13px 12px 15px;
+      background: rgba(255, 253, 248, .98);
+      border: 1px solid rgba(182, 154, 91, .38);
+      box-shadow: 0 8px 25px rgba(113, 93, 53, .13);
+      animation: musicPanelIn .2s ease;
+    }
 
-  cursor: pointer;
-  opacity: .8;
+    .music-panel[hidden] { display: none; }
 
-  transition:
-    color .4s ease,
-    transform .4s ease,
-    opacity .4s ease,
-    filter .4s ease;
-}
+    @keyframes musicPanelIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-.music-toggle:hover {
-  opacity: 1;
-  transform: scale(1.2);
+    .music-play {
+      border: none;
+      background: transparent;
+      color: var(--gold-dark);
+      font-size: 15px;
+      cursor: pointer;
+      padding: 3px 7px;
+    }
+
+    .music-volume {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+.music-volume label {
   color: var(--gold-dark);
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  writing-mode: horizontal-tb;
+  transform: none;
 }
 
-.music-toggle.is-playing {
-  opacity: 1;
-  color: var(--gold-dark);
-  filter: drop-shadow(0 0 5px rgba(182, 154, 91, .65));
-}
+    .volume-control {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
 
-.music-toggle:focus-visible {
-  outline: 1px solid var(--gold);
-  outline-offset: 3px;
-  border-radius: 50%;
-}
+    .volume-value {
+      color: var(--muted);
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .music-volume input[type="range"] {
+      -webkit-appearance: slider-vertical;
+      appearance: slider-vertical;
+      writing-mode: vertical-lr;
+      direction: rtl;
+      width: 22px;
+      height: 105px;
+      accent-color: var(--gold);
+      cursor: ns-resize;
+      touch-action: pan-y;
+    }
 
     .inner-frame {
       position: relative;
@@ -158,26 +222,24 @@
     }
 
     /* ENLACE OCULTO */
+    .secret-detail {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      color: rgba(182, 154, 91, .48);
+      text-decoration: none;
+      font-size: 15px;
+      line-height: 1;
+      padding: 10px;
+      transition: color .4s ease, transform .4s ease;
+    }
 
-.secret-detail {
-  position: absolute;
-  top: -15px;
-  right: -15px;
-  color: rgba(182, 154, 91, .48);
-  text-decoration: none;
-  font-size: 15px;
-  line-height: 1;
-  padding: 10px;
-  transition: color .4s ease, transform .4s ease;
-}
-
-.secret-detail:hover {
-  color: rgba(128, 104, 58, .85);
-  transform: rotate(35deg);
-}
+    .secret-detail:hover {
+      color: rgba(128, 104, 58, .85);
+      transform: rotate(35deg);
+    }
 
     /* ENCABEZADO */
-
     .header {
       text-align: center;
       margin-bottom: 35px;
@@ -216,15 +278,13 @@
     }
 
     /* IMAGEN PRINCIPAL */
-
     .hero-image {
       width: 100%;
       aspect-ratio: 16 / 7;
       margin: 35px auto 45px;
       overflow: hidden;
       border: 1px solid rgba(182, 154, 91, .4);
-      background:
-        radial-gradient(ellipse at center, #fffdf8, #e9dfc7);
+      background: radial-gradient(ellipse at center, #fffdf8, #e9dfc7);
       box-shadow: 0 8px 25px rgba(113, 93, 53, .08);
     }
 
@@ -236,7 +296,6 @@
     }
 
     /* TEXTO */
-
     .letter {
       max-width: 650px;
       margin: 0 auto;
@@ -245,9 +304,7 @@
       text-align: justify;
     }
 
-    .letter p {
-      margin-bottom: 25px;
-    }
+    .letter p { margin-bottom: 25px; }
 
     .salutation {
       color: var(--gold-dark);
@@ -272,7 +329,6 @@
     }
 
     /* CIERRE */
-
     .closing {
       text-align: center;
       margin-top: 65px;
@@ -308,7 +364,6 @@
     }
 
     /* HOJAS Y TRANSICIÓN */
-
     .book-sheet {
       display: none;
       opacity: 0;
@@ -320,34 +375,19 @@
       animation: pageIn .55s ease forwards;
     }
 
-    .book-sheet.leaving {
-      animation: pageOut .25s ease forwards;
-    }
+    .book-sheet.leaving { animation: pageOut .25s ease forwards; }
 
     @keyframes pageIn {
-      from {
-        opacity: 0;
-        transform: translateX(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
     @keyframes pageOut {
-      from {
-        opacity: 1;
-        transform: translateX(0);
-      }
-      to {
-        opacity: 0;
-        transform: translateX(-18px);
-      }
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(-18px); }
     }
 
     /* NAVEGACIÓN */
-
     .page-navigation {
       display: flex;
       justify-content: space-between;
@@ -404,28 +444,16 @@
     }
 
     /* RESPONSIVE */
-
     @media (max-width: 600px) {
       .page {
         width: min(100% - 20px, 900px);
         padding: 25px 0;
       }
 
-      .invitation {
-        padding: 18px;
-      }
-
-      .inner-frame {
-        padding: 24px 18px;
-      }
-
-      .header {
-        margin-bottom: 25px;
-      }
-
-      .eyebrow {
-        letter-spacing: 3px;
-      }
+      .invitation { padding: 18px; }
+      .inner-frame { padding: 24px 18px; }
+      .header { margin-bottom: 25px; }
+      .eyebrow { letter-spacing: 3px; }
 
       .hero-image {
         aspect-ratio: 4 / 3;
@@ -438,13 +466,8 @@
         line-height: 1.75;
       }
 
-      .salutation {
-        font-size: 22px;
-      }
-
-      .closing {
-        margin-top: 45px;
-      }
+      .salutation { font-size: 22px; }
+      .closing { margin-top: 45px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -476,18 +499,48 @@
 
   <main class="page">
 
- <article class="invitation">
+    <article class="invitation">
 
-  <button
-    class="music-toggle"
-    id="musicToggle"
-    type="button"
-    aria-label="Reproducir música"
-    aria-pressed="false"
-    title="Activar música"
-  >✧</button>
+      <div class="music-control">
+        <button
+          class="music-toggle"
+          id="musicToggle"
+          type="button"
+          aria-label="Abrir controles de música"
+          aria-expanded="false"
+          aria-controls="musicPanel"
+          title="Controles de música"
+        >✧</button>
 
-  <div class="inner-frame">
+        <div class="music-panel" id="musicPanel" hidden>
+          <button
+            class="music-play"
+            id="musicPlayToggle"
+            type="button"
+            aria-label="Reproducir música"
+            title="Reproducir música"
+          >▶</button>
+
+          <div class="music-volume">
+            <label for="musicVolume">VOLUMEN</label>
+            <div class="volume-control">
+              <input
+                type="range"
+                id="musicVolume"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.25"
+                orient="vertical"
+                aria-label="Volumen de la música"
+              >
+              <span class="volume-value" id="volumeValue">25%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="inner-frame">
 
         <!-- DETALLE ORNAMENTAL CON ENLACE DISCRETO -->
         <a class="secret-detail" href="verdad.html" aria-label="✧">✧</a>
@@ -497,23 +550,14 @@
 
           <header class="header">
             <div class="eyebrow">Un mensaje para la humanidad</div>
-
             <div class="ornament">✧ ✦ ✧</div>
-
             <h1>Una invitación<br>más allá de las estrellas</h1>
-
             <p class="subtitle">
               Una promesa aguarda más allá de cuanto conocen.
             </p>
-
             <div class="ornament">✧ ✦ ✧</div>
           </header>
 
-          <!--
-            IMAGEN PRINCIPAL:
-            Coloca tu imagen en la carpeta assets
-            y cambia el nombre del archivo si es necesario.
-          -->
           <figure class="hero-image">
             <img
               src="assets/imagenes/imagen-invitacion2.jpg"
@@ -552,7 +596,6 @@
             </p>
 
           </div>
-
         </section>
 
         <!-- HOJA 2 -->
@@ -604,24 +647,18 @@
           </div>
 
           <footer class="closing">
-
             <div class="ornament">✧ ✦ ✧</div>
-
             <h2 class="closing-title">Vengan.</h2>
-
             <p>
               Permítanme mostrarles el camino hacia la
               <span class="emphasis">Tierra Prometida.</span>
             </p>
-
             <div class="signature">
               — PHANES —
             </div>
-
             <div class="footer-ornament">
               ✧ · ✦ · ✧
             </div>
-
           </footer>
 
         </section>
@@ -657,11 +694,12 @@
 
   </main>
 
-<audio id="invitationMusic" loop preload="none">
-  <source src="assets/audio/Fairy.mp3" type="audio/mpeg">
-</audio>
+  <audio id="invitationMusic" loop preload="none">
+    <source src="assets/audio/Fairy.mp3" type="audio/mpeg">
+  </audio>
 
   <script>
+    // NAVEGACIÓN DEL LIBRO
     const pages = [...document.querySelectorAll(".book-sheet")];
     const previousButton = document.getElementById("previousPage");
     const nextButton = document.getElementById("nextPage");
@@ -676,7 +714,6 @@
       if (isTurning) return;
 
       const nextIndex = currentPage + direction;
-
       if (nextIndex < 0 || nextIndex >= pages.length) return;
 
       isTurning = true;
@@ -698,10 +735,7 @@
         previousButton.disabled = currentPage === 0;
         nextButton.disabled = currentPage === pages.length - 1;
 
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
 
         setTimeout(() => {
           isTurning = false;
@@ -713,40 +747,86 @@
     nextButton.addEventListener("click", () => changePage(1));
     previousButton.addEventListener("click", () => changePage(-1));
 
-    // CONTROL DE MÚSICA
+    // CONTROLES DE MÚSICA
+    const musicToggle = document.getElementById("musicToggle");
+    const musicPanel = document.getElementById("musicPanel");
+    const musicPlayToggle = document.getElementById("musicPlayToggle");
+    const musicVolume = document.getElementById("musicVolume");
+    const volumeValue = document.getElementById("volumeValue");
+    const invitationMusic = document.getElementById("invitationMusic");
 
-const musicToggle = document.getElementById("musicToggle");
-const invitationMusic = document.getElementById("invitationMusic");
+    // Volumen inicial: 25%
+    invitationMusic.volume = Number(musicVolume.value);
 
-musicToggle.addEventListener("click", async () => {
+    // Abrir y cerrar el panel desplegable
+    musicToggle.addEventListener("click", () => {
+      const willOpen = musicPanel.hidden;
+      musicPanel.hidden = !willOpen;
+      musicToggle.classList.toggle("is-open", willOpen);
+      musicToggle.setAttribute("aria-expanded", String(willOpen));
+    });
 
-  if (invitationMusic.paused) {
+    // Reproducir y pausar
+    musicPlayToggle.addEventListener("click", async () => {
+      if (invitationMusic.paused) {
+        try {
+          await invitationMusic.play();
+          musicPlayToggle.textContent = "Ⅱ";
+          musicPlayToggle.setAttribute("aria-label", "Pausar música");
+          musicPlayToggle.setAttribute("title", "Pausar música");
+          musicToggle.classList.add("is-playing");
+        } catch (error) {
+          console.error("No se pudo reproducir la música:", error);
+        }
+      } else {
+        invitationMusic.pause();
+        musicPlayToggle.textContent = "▶";
+        musicPlayToggle.setAttribute("aria-label", "Reproducir música");
+        musicPlayToggle.setAttribute("title", "Reproducir música");
+        musicToggle.classList.remove("is-playing");
+      }
+    });
 
-    try {
-      await invitationMusic.play();
+    // Ajustar volumen con el deslizador vertical
+    musicVolume.addEventListener("input", () => {
+      const volume = Number(musicVolume.value);
+      invitationMusic.volume = volume;
+      volumeValue.textContent = `${Math.round(volume * 100)}%`;
+    });
 
+    // Mantener el estado visual correcto si la reproducción termina o se pausa
+    invitationMusic.addEventListener("pause", () => {
+      musicToggle.classList.remove("is-playing");
+      musicPlayToggle.textContent = "▶";
+      musicPlayToggle.setAttribute("aria-label", "Reproducir música");
+      musicPlayToggle.setAttribute("title", "Reproducir música");
+    });
+
+    invitationMusic.addEventListener("play", () => {
       musicToggle.classList.add("is-playing");
-      musicToggle.setAttribute("aria-pressed", "true");
-      musicToggle.setAttribute("aria-label", "Pausar música");
-      musicToggle.setAttribute("title", "Pausar música");
+      musicPlayToggle.textContent = "Ⅱ";
+      musicPlayToggle.setAttribute("aria-label", "Pausar música");
+      musicPlayToggle.setAttribute("title", "Pausar música");
+    });
 
-    } catch (error) {
-      console.error("No se pudo reproducir la música:", error);
-    }
+    // Cerrar el panel al hacer clic fuera de él
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".music-control") && !musicPanel.hidden) {
+        musicPanel.hidden = true;
+        musicToggle.classList.remove("is-open");
+        musicToggle.setAttribute("aria-expanded", "false");
+      }
+    });
 
-  } else {
-
-    invitationMusic.pause();
-
-    musicToggle.classList.remove("is-playing");
-    musicToggle.setAttribute("aria-pressed", "false");
-    musicToggle.setAttribute("aria-label", "Reproducir música");
-    musicToggle.setAttribute("title", "Activar música");
-
-  }
-
-});
-
+    // Cerrar el panel con Escape
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !musicPanel.hidden) {
+        musicPanel.hidden = true;
+        musicToggle.classList.remove("is-open");
+        musicToggle.setAttribute("aria-expanded", "false");
+        musicToggle.focus();
+      }
+    });
   </script>
 
 </body>
