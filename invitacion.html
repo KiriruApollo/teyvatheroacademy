@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="assets/imagenes/favicon-invitacion.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5ed">
+
+  <title>Una invitación más allá de las estrellas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #f8f5ed;
+      --paper-light: #fffdf8;
+      --gold: #b69a5b;
+      --gold-light: #dfcc9b;
+      --gold-dark: #80683a;
+      --ink: #514a3d;
+      --muted: #92866e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 0%, #fffef9 0%, transparent 65%),
+        linear-gradient(180deg, #f8f5ed, #eee8d9);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    /* CIELO */
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      opacity: .65;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 8px 2px rgba(182, 154, 91, .25);
+      animation: twinkle 4s infinite ease-in-out;
+    }
+
+    .star:nth-child(1) { top: 12%; left: 12%; animation-delay: .3s; }
+    .star:nth-child(2) { top: 25%; left: 85%; animation-delay: 1s; }
+    .star:nth-child(3) { top: 44%; left: 8%; animation-delay: 2s; }
+    .star:nth-child(4) { top: 65%; left: 91%; animation-delay: .7s; }
+    .star:nth-child(5) { top: 82%; left: 18%; animation-delay: 1.5s; }
+    .star:nth-child(6) { top: 91%; left: 78%; animation-delay: 2.5s; }
+    .star:nth-child(7) { top: 17%; left: 65%; animation-delay: 1.8s; }
+    .star:nth-child(8) { top: 54%; left: 76%; animation-delay: .5s; }
+    .star:nth-child(9) { top: 73%; left: 45%; animation-delay: 2.2s; }
+    .star:nth-child(10) { top: 35%; left: 34%; animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .25; transform: scale(.8); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    /* LIBRO */
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 36px, 900px);
+      margin: 0 auto;
+      padding: 70px 0 45px;
+    }
+
+    .invitation {
+      position: relative;
+      background: rgba(255, 253, 248, .82);
+      border: 1px solid rgba(182, 154, 91, .45);
+      padding: clamp(28px, 7vw, 75px);
+      box-shadow:
+        0 15px 55px rgba(113, 93, 53, .08),
+        inset 0 0 35px rgba(182, 154, 91, .035);
+    }
+
+    .invitation::before {
+      content: "✧";
+      position: absolute;
+      top: 15px;
+      left: 18px;
+      color: var(--gold);
+      font-size: 24px;
+    }
+
+    .inner-frame {
+      position: relative;
+      border: 1px solid rgba(182, 154, 91, .22);
+      padding: clamp(20px, 5vw, 48px);
+    }
+
+    /* ENLACE OCULTO */
+
+.secret-detail {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  color: rgba(182, 154, 91, .48);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1;
+  padding: 10px;
+  transition: color .4s ease, transform .4s ease;
+}
+
+.secret-detail:hover {
+  color: rgba(128, 104, 58, .85);
+  transform: rotate(35deg);
+}
+
+    /* ENCABEZADO */
+
+    .header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .ornament {
+      color: var(--gold);
+      font-size: 21px;
+      letter-spacing: 12px;
+      margin: 15px 0;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(25px, 5vw, 43px);
+      line-height: 1.35;
+      font-weight: 400;
+      color: var(--gold-dark);
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 17px;
+    }
+
+    /* IMAGEN PRINCIPAL */
+
+    .hero-image {
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      margin: 35px auto 45px;
+      overflow: hidden;
+      border: 1px solid rgba(182, 154, 91, .4);
+      background:
+        radial-gradient(ellipse at center, #fffdf8, #e9dfc7);
+      box-shadow: 0 8px 25px rgba(113, 93, 53, .08);
+    }
+
+    .hero-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* TEXTO */
+
+    .letter {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 21px;
+      line-height: 1.85;
+      text-align: justify;
+    }
+
+    .letter p {
+      margin-bottom: 25px;
+    }
+
+    .salutation {
+      color: var(--gold-dark);
+      font-size: 25px;
+      font-weight: 600;
+      text-align: left;
+      margin-bottom: 35px !important;
+    }
+
+    .revelation {
+      color: var(--gold-dark);
+      font-family: 'Cinzel', serif;
+      font-size: clamp(17px, 3vw, 21px);
+      line-height: 1.7;
+      text-align: center;
+      margin: 42px 0 !important;
+    }
+
+    .emphasis {
+      font-style: italic;
+      color: #8e7747;
+    }
+
+    /* CIERRE */
+
+    .closing {
+      text-align: center;
+      margin-top: 65px;
+    }
+
+    .closing-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(30px, 6vw, 43px);
+      color: var(--gold-dark);
+      letter-spacing: 5px;
+      margin-bottom: 15px;
+    }
+
+    .closing p {
+      font-size: 21px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .signature {
+      margin-top: 55px;
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      letter-spacing: 7px;
+      color: var(--gold-dark);
+    }
+
+    .footer-ornament {
+      margin-top: 40px;
+      color: var(--gold);
+      font-size: 22px;
+      letter-spacing: 12px;
+    }
+
+    /* HOJAS Y TRANSICIÓN */
+
+    .book-sheet {
+      display: none;
+      opacity: 0;
+      transform: translateX(18px);
+    }
+
+    .book-sheet.active {
+      display: block;
+      animation: pageIn .55s ease forwards;
+    }
+
+    .book-sheet.leaving {
+      animation: pageOut .25s ease forwards;
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateX(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pageOut {
+      from {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(-18px);
+      }
+    }
+
+    /* NAVEGACIÓN */
+
+    .page-navigation {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 55px;
+      min-height: 42px;
+    }
+
+    .page-turn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: none;
+      background: transparent;
+      color: rgba(128, 104, 58, .65);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      cursor: pointer;
+      transition: .35s ease;
+    }
+
+    .page-turn:hover {
+      color: var(--gold-dark);
+      transform: scale(1.2);
+    }
+
+    .page-turn:focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .page-turn:disabled {
+      visibility: hidden;
+      cursor: default;
+    }
+
+    .page-number {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: rgba(128, 104, 58, .55);
+    }
+
+    .page-footer {
+      text-align: center;
+      margin-top: 35px;
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: var(--muted);
+      opacity: .75;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 600px) {
+      .page {
+        width: min(100% - 20px, 900px);
+        padding: 25px 0;
+      }
+
+      .invitation {
+        padding: 18px;
+      }
+
+      .inner-frame {
+        padding: 24px 18px;
+      }
+
+      .header {
+        margin-bottom: 25px;
+      }
+
+      .eyebrow {
+        letter-spacing: 3px;
+      }
+
+      .hero-image {
+        aspect-ratio: 4 / 3;
+        margin: 25px auto 35px;
+      }
+
+      .letter {
+        font-size: 19px;
+        text-align: left;
+        line-height: 1.75;
+      }
+
+      .salutation {
+        font-size: 22px;
+      }
+
+      .closing {
+        margin-top: 45px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="sky" aria-hidden="true">
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+  </div>
+
+  <main class="page">
+
+    <article class="invitation">
+      <div class="inner-frame">
+
+        <!-- DETALLE ORNAMENTAL CON ENLACE DISCRETO -->
+        <a class="secret-detail" href="verdad.html" aria-label="✧">✧</a>
+
+        <!-- HOJA 1 -->
+        <section class="book-sheet active" data-page="1">
+
+          <header class="header">
+            <div class="eyebrow">Un mensaje para la humanidad</div>
+
+            <div class="ornament">✧ ✦ ✧</div>
+
+            <h1>Una invitación<br>más allá de las estrellas</h1>
+
+            <p class="subtitle">
+              Una promesa aguarda más allá de cuanto conocen.
+            </p>
+
+            <div class="ornament">✧ ✦ ✧</div>
+          </header>
+
+          <!--
+            IMAGEN PRINCIPAL:
+            Coloca tu imagen en la carpeta assets
+            y cambia el nombre del archivo si es necesario.
+          -->
+          <figure class="hero-image">
+            <img
+              src="assets/imagenes/imagen-invitacion2.jpg"
+              alt="Un paisaje celestial más allá de las estrellas"
+            >
+          </figure>
+
+          <div class="letter">
+
+            <p class="salutation">
+              Mis queridos hijos de este pequeño mundo...
+            </p>
+
+            <p>
+              Desde tiempos inmemoriales, han alzado la mirada
+              hacia las estrellas. Han contemplado su resplandor,
+              imaginado lo que aguarda más allá de ellas y
+              encontrado belleza en los misterios que todavía
+              no pueden alcanzar.
+            </p>
+
+            <p>
+              En este mundo han construido hogares, estrechado
+              lazos, descubierto maravillas y encontrado incontables
+              motivos para sonreír. Sus vidas son pequeñas frente
+              a la inmensidad de la creación, pero jamás han sido
+              insignificantes ante mis ojos.
+            </p>
+
+            <p>
+              Los he observado con afecto. He contemplado sus
+              alegrías, sus aspiraciones y esa curiosidad que los
+              impulsa a mirar siempre un poco más lejos. Y es
+              precisamente por ello que hoy deseo compartir con
+              ustedes algo que he encontrado.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- HOJA 2 -->
+        <section class="book-sheet" data-page="2">
+
+          <header class="header">
+            <div class="ornament">✧ ✦ ✧</div>
+            <div class="eyebrow">Una promesa más allá de la creación</div>
+          </header>
+
+          <div class="letter">
+
+            <p class="revelation">
+              Hay un mundo más allá de todo cuanto conocen.
+            </p>
+
+            <p>
+              Un lugar donde las necesidades ya no determinarán
+              sus días, donde no tendrán que preocuparse por
+              aquello que les falta y donde la tranquilidad no
+              será una aspiración, sino una condición de la
+              existencia.
+            </p>
+
+            <p>
+              No les hablo de un sueño. Lo he visto. He recorrido
+              la inmensidad que los separa de él. Y conozco el
+              camino que conduce hasta sus puertas.
+            </p>
+
+            <p>
+              Permítanme compartir con ustedes aquello que la
+              creación me ha permitido conocer.
+            </p>
+
+            <p>
+              No les pido que renuncien a lo que aman por temor,
+              ni que abandonen sus esperanzas. Les extiendo mi
+              mano porque deseo que conozcan algo más grande que
+              cuanto han podido imaginar.
+            </p>
+
+            <p>
+              He reservado un lugar para ustedes. Para todos
+              aquellos que deseen contemplar lo que existe más
+              allá de las estrellas.
+            </p>
+
+          </div>
+
+          <footer class="closing">
+
+            <div class="ornament">✧ ✦ ✧</div>
+
+            <h2 class="closing-title">Vengan.</h2>
+
+            <p>
+              Permítanme mostrarles el camino hacia la
+              <span class="emphasis">Tierra Prometida.</span>
+            </p>
+
+            <div class="signature">
+              — PHANES —
+            </div>
+
+            <div class="footer-ornament">
+              ✧ · ✦ · ✧
+            </div>
+
+          </footer>
+
+        </section>
+
+        <!-- CONTROLES DEL LIBRO -->
+        <nav class="page-navigation" aria-label="Navegación de la invitación">
+
+          <button
+            class="page-turn"
+            id="previousPage"
+            type="button"
+            aria-label="Página anterior"
+            disabled
+          >✧</button>
+
+          <span class="page-number" id="pageNumber">I / II</span>
+
+          <button
+            class="page-turn"
+            id="nextPage"
+            type="button"
+            aria-label="Página siguiente"
+          >✧</button>
+
+        </nav>
+
+      </div>
+    </article>
+
+    <div class="page-footer">
+      MÁS ALLÁ DE LAS ESTRELLAS
+    </div>
+
+  </main>
+
+  <script>
+    const pages = [...document.querySelectorAll(".book-sheet")];
+    const previousButton = document.getElementById("previousPage");
+    const nextButton = document.getElementById("nextPage");
+    const pageNumber = document.getElementById("pageNumber");
+
+    let currentPage = 0;
+    let isTurning = false;
+
+    const romanNumbers = ["I", "II"];
+
+    function changePage(direction) {
+      if (isTurning) return;
+
+      const nextIndex = currentPage + direction;
+
+      if (nextIndex < 0 || nextIndex >= pages.length) return;
+
+      isTurning = true;
+
+      const current = pages[currentPage];
+      const next = pages[nextIndex];
+
+      current.classList.add("leaving");
+
+      setTimeout(() => {
+        current.classList.remove("active", "leaving");
+        next.classList.add("active");
+
+        currentPage = nextIndex;
+
+        pageNumber.textContent =
+          `${romanNumbers[currentPage]} / ${romanNumbers[pages.length - 1]}`;
+
+        previousButton.disabled = currentPage === 0;
+        nextButton.disabled = currentPage === pages.length - 1;
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+
+        setTimeout(() => {
+          isTurning = false;
+        }, 550);
+
+      }, 250);
+    }
+
+    nextButton.addEventListener("click", () => changePage(1));
+    previousButton.addEventListener("click", () => changePage(-1));
+  </script>
+
+</body>
+</html>
